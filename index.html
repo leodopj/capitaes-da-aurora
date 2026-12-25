@@ -9577,6 +9577,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           : a.length > 18 && a.filter((x) => x.pos === p.pos).length > { G: 1, D: 5, M: 4, A: 4 }[p.pos])
       );
     }
+    const userRelease = (p) => p.type === "free" || (!p.outgoing && !p.hurt);
     function bidder(p) {
       return playable()
         .filter((i) => canBuy(i, p, value(p)))
@@ -9677,7 +9678,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
     function clubTerms(p, level = tradeLevel(p)) {
       const m = tradeModes[level],
         key = ov(p) >= C(p.club).strength + 2;
-      const minimum = tradePrice(p) * Math.min(1, m.floor + (key ? 0.04 : 0) + (p.years > 2 ? 0.02 : 0));
+      const minimum = Math.min(value(p), tradePrice(p) * Math.min(1, m.floor + (key ? 0.04 : 0) + (p.years > 2 ? 0.02 : 0)));
       return {
         key,
         minimum,
@@ -9687,9 +9688,9 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
     }
     function clubBid(p, offer) {
       const { minimum, key } = clubTerms(p);
-      if (!canRelease(p))
+      if (!userRelease(p))
         return alert(
-          p.hurt ? "O clube não libera um atleta lesionado." : "O clube não tem reposição para esta posição.",
+          p.hurt ? "O clube não libera um atleta lesionado." : "O jogador já está emprestado.",
         );
       if (offer >= minimum || offer >= (p.clause || value(p) * 1.6)) return deal(p, 2, offer);
       const counter = Math.min(p.clause || value(p) * 1.6, minimum + (tradePrice(p) - minimum) * 0.35);
@@ -9814,12 +9815,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         transition(p, "main") ||
         (loan && free
           ? "Atleta livre só assina em definitivo"
-          : !canRelease(p)
+          : !userRelease(p)
             ? p.hurt
               ? "O clube não libera o atleta durante a recuperação."
-              : p.outgoing
-                ? "O jogador já está emprestado."
-                : "O clube não tem reposição para esta posição."
+              : "O jogador já está emprestado."
             : blocked || athlete
               ? blocked || athlete
               : cost > available()
@@ -9873,9 +9872,19 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             : " Revise o salário e as luvas ou tente outra rodada.");
       // Reduz a saturação para que a dificuldade ainda pese nos grandes clubes.
       if (raw > 82) raw = 82 + 16 * (1 - Math.exp((82 - raw) / 16));
-      let chance = reason ? 0 : clamp(Math.round(raw), 1, 98);
+      // Proposta boa sempre é aceita; sem sorteio.
+      const ask = {
+        pay: p.wage * (loan ? Math.max(club.share, [0.5, 0.75, 1][level]) : [1, 1.2, 1.4][level]),
+        role: level === 2 ? 2 : 1,
+        buy: loan && club.obligation ? 2 : buy,
+      };
+      const good = pay + 0.00001 >= ask.pay && role >= ask.role;
+      let chance = reason ? 0 : good ? 100 : clamp(Math.round(raw), 1, 98);
+      const accepts = !reason && (good || chance >= [40, 55, 70][level]);
       return {
         chance,
+        accepts,
+        ask,
         level,
         seller,
         factor,
@@ -10053,9 +10062,9 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
               (+s.avail === 1
                 ? p.type === "free"
                 : +s.avail === 4
-                  ? v + p.wage * 0.264 <= money && p.wage * 1.1 <= space && canRelease(p)
+                  ? v + p.wage * 0.264 <= money && p.wage * 1.1 <= space && userRelease(p)
                   : p.type === "market" &&
-                    canRelease(p) &&
+                    userRelease(p) &&
                     (+s.avail !== 3 ||
                       (p.wage * clubTerms(p).share <= space &&
                         tradePrice(p, true) +
@@ -11865,8 +11874,22 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                     "Oferecer salário",
                     () => {
                       if (warning) return alert(warning);
-                      if (rnd("agent" + p.id + S.count)() * 100 >= forecastNow.chance)
-                        return alert(forecastNow.refusal + " Chance estimada de " + forecastNow.chance + "%.");
+                      if (!forecastNow.accepts) {
+                        const a = forecastNow.ask;
+                        if (
+                          confirm(
+                            forecastNow.refusal +
+                              " Contraproposta do agente: salário " +
+                              M(a.pay) +
+                              " e papel de " +
+                              ["Rotação", "Titular", "Protagonista"][a.role] +
+                              (a.buy === 2 && loan ? ", com compra obrigatória" : "") +
+                              ". Aplicar na proposta?",
+                          )
+                        )
+                          deal(p, 2, fee, loan, a.pay, years, a.role, { ...terms, buy: a.buy });
+                        return;
+                      }
                       deal(p, 3, fee, loan, salary, years, role, terms);
                     },
                     "mint",
