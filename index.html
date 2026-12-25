@@ -1453,30 +1453,25 @@
     .trainPlayer .loss {
       background: #ffe3ea;
     }
-    .matchInfo,
     .trainHead,
     .trainFilter,
     .trainPlayer,
     .staffName,
-    .program b,
-    .swapTip {
+    .program b {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
-    .matchInfo,
     .trainHead {
       background: #081837;
       border-radius: 12px;
       padding: 13px 15px;
       color: #a9c6f5;
     }
-    .matchInfo strong,
     .trainHead strong {
       color: white;
     }
-    .matchInfo span,
     .trainHead > div:last-child strong {
       color: #ffdb54;
     }
@@ -1489,157 +1484,12 @@
     .trainHead strong {
       font-size: 19px;
     }
-    .swapTip {
-      position: sticky;
-      top: 76px;
-      z-index: 2;
-      background: #1e427a;
-      padding: 10px 12px;
-      margin: 9px 0;
-      border-radius: 10px;
-      font-size: 14px;
-      line-height: 1.35;
-    }
-    .swapTip button {
-      padding: 6px;
-      min-height: 36px;
-    }
-    .squadLayout,
     .playerPlans,
     .coachGrid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
       align-items: start;
-    }
-    .tacticPitch {
-      padding: 10px 3px;
-      position: relative;
-      border: 2px solid #99ead5;
-      border-radius: 12px;
-      background:
-        radial-gradient(circle at center, transparent 0 38px, #b0ffe999 39px 40px, transparent 41px),
-        linear-gradient(transparent 49.6%, #b0ffe999 49.6% 50.4%, transparent 50.4%),
-        repeating-linear-gradient(#167056 0 33px, #1a8365 33px 66px);
-    }
-    .tacticPitch > div {
-      display: flex;
-      justify-content: space-evenly;
-      gap: 2px;
-      margin: 4px 0;
-    }
-    .fieldMan {
-      background: #092a49ed;
-      padding: 4px 2px;
-      flex: 0 1 83px;
-      min-width: 0;
-      display: grid;
-      justify-items: center;
-      gap: 2px;
-      border-radius: 9px;
-      font-size: 12px;
-    }
-    .fieldMan b {
-      overflow: hidden;
-      max-width: 100%;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .fieldMan span {
-      background: #fff;
-      color: #162951;
-      border-radius: 5px;
-      width: 24px;
-      line-height: 20px;
-    }
-    .fieldMan small {
-      font-size: 11px;
-      color: #98f9de;
-      margin: 0;
-    }
-    .group {
-      margin-top: 12px;
-      border-radius: 12px;
-      background: #f3f7ff;
-      overflow: hidden;
-    }
-    .group.starting {
-      margin-top: 0;
-    }
-    .group h3 {
-      background: #295598;
-      padding: 12px 13px;
-      margin: 0;
-      font-size: 16px;
-    }
-    .reserves h3 {
-      background: #157465;
-    }
-    .outside h3,
-    .unfit h3 {
-      background: #42547a;
-    }
-    .group > small {
-      color: #133054;
-      padding: 10px;
-    }
-    .squadRow {
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid #d2dff0;
-      padding: 2px 8px 2px 3px;
-    }
-    .squadRow button {
-      color: #14294d;
-      background: transparent;
-      border: none;
-      min-width: 0;
-    }
-    .pickRow {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      text-align: left;
-      gap: 8px;
-      padding: 9px;
-      font-size: 15px;
-    }
-    .pickRow i {
-      flex: none;
-      font-style: normal;
-      display: grid;
-      place-items: center;
-      background: #d7e6fb;
-      border-radius: 6px;
-      width: 25px;
-      height: 28px;
-    }
-    .pickRow strong {
-      margin-left: auto;
-      font-size: 17px;
-    }
-    .pickRow small {
-      font-size: 12px;
-      margin: 3px 0 0;
-      font-weight: 500;
-    }
-    .squadRow .viewRow {
-      background: #deebfc;
-      padding: 0 9px;
-      min-height: 36px;
-      font-size: 13px;
-    }
-    .unfit .pickRow {
-      opacity: 0.62;
-      cursor: default;
-    }
-    .squadRow.chosen,
-    .fieldMan.chosen {
-      background: #ffd861;
-      color: #10284a;
-    }
-    .chosen small {
-      color: #112b4d;
     }
     .benchPanel {
       background: #162f5af5;
@@ -1869,7 +1719,6 @@
       }
     }
     @media (max-width: 740px) {
-      .squadLayout,
       .playerPlans,
       .coachGrid,
       .plans {
@@ -1886,10 +1735,6 @@
       }
       .panelGrid > .trainTile small {
         color: #b4fff2;
-      }
-      .matchInfo {
-        padding: 12px 9px;
-        font-size: 13px;
       }
       .trainHead {
         padding: 12px;
@@ -1922,20 +1767,6 @@
       .trainFilter > * {
         width: 100%;
         font-size: 14px;
-      }
-      .pickRow {
-        font-size: 14px;
-      }
-      .pickRow small {
-        font-size: 11px;
-      }
-      .fieldMan {
-        font-size: 11px;
-        flex-basis: 74px;
-      }
-      .swapTip {
-        top: 60px;
-        font-size: 13px;
       }
     }
     /* Tela e controles */
@@ -2919,6 +2750,843 @@
     @media (max-height: 470px) {
       #padFeedback {
         position: static;
+      }
+    }
+    /* Meu elenco */
+    main.deckPage {
+      max-width: 1120px;
+      padding: 10px clamp(8px, 1.6vw, 22px) 24px;
+      color: #f3f8ff;
+    }
+    .deckPage header {
+      margin: 0 0 8px;
+      border-radius: 14px;
+      padding: 4px 6px;
+      z-index: 6;
+    }
+    .deckPage header b {
+      padding-right: 79px;
+    }
+    .deckPage header button {
+      min-height: 39px;
+      width: 79px;
+      padding: 7px;
+    }
+    .deckVectors {
+      position: absolute;
+      pointer-events: none;
+    }
+    .dcRoot {
+      --dcAccent: #61f4d3;
+      --dcNight: #081932;
+      --dcMute: #b2c8e8;
+      --dcEdge: #8aaff239;
+      --dcBar: 0px;
+      position: relative;
+    }
+    .dcRoot [hidden] {
+      display: none !important;
+    }
+    .dcClub,
+    .dcHead,
+    .dcTabs,
+    .dcActions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dcClub {
+      padding: 5px 4px 12px;
+    }
+    .dcClub .crest {
+      --size: 48px;
+      margin: 0;
+      flex: none;
+    }
+    .dcClub strong {
+      font-size: clamp(17px, 2.4vw, 24px);
+      letter-spacing: -0.4px;
+    }
+    .dcClub span {
+      color: var(--dcMute);
+      font-size: 13px;
+      display: block;
+      margin-top: 3px;
+    }
+    .dcClub .dcAverage {
+      margin-left: auto;
+      background: linear-gradient(125deg, #284d7b, #173666);
+      border: 1px solid #6381ac80;
+      border-radius: 12px;
+      padding: 7px 13px;
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      color: var(--dcAccent);
+      font-weight: 900;
+      font-size: 25px;
+    }
+    .dcAverage span {
+      font-size: 11px;
+      letter-spacing: 0.6px;
+      margin: 0;
+    }
+    .dcTabs {
+      gap: 4px;
+      padding: 4px;
+      background: var(--dcNight);
+      border: 1px solid var(--dcEdge);
+      border-radius: 13px;
+    }
+    .dcTabs button,
+    .dcBar select,
+    .dcBar button,
+    .dcSort select,
+    #dcTools button,
+    .dcActions button {
+      min-height: 41px;
+      padding: 8px;
+      font-size: 14px;
+      border-radius: 9px;
+    }
+    .dcTabs button {
+      flex: 1;
+      border: none;
+      background: none;
+      color: #c4d6f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+    }
+    .dcTabs button.dcActive {
+      background: linear-gradient(135deg, #82ffe1, #37dbc4);
+      color: #092c3a;
+      box-shadow: 0 2px 8px #3effd72a;
+    }
+    .dcTabs button[aria-expanded="true"] {
+      color: #68f7d4;
+      background: #254065;
+    }
+    .dcTabs button[aria-expanded="true"] svg {
+      transform: rotate(180deg);
+    }
+    .dcBar,
+    .dcSort,
+    #dcTools {
+      display: grid;
+      gap: 7px;
+      margin: 8px 0;
+      grid-template-columns: 0.75fr 1.15fr 1fr;
+    }
+    .dcRoot select {
+      min-width: 0;
+      width: 100%;
+      background: #193964;
+      color: #f1f6ff;
+    }
+    .dcBar .dcAuto {
+      color: #2a2308;
+      background: linear-gradient(110deg, #fff1aa, #ffca47);
+      border-color: #ffdf73;
+    }
+    #dcTools,
+    .dcSort {
+      grid-template-columns: 1fr 1fr;
+    }
+    #dcTools {
+      padding: 7px;
+      background: var(--dcNight);
+      border-radius: 12px;
+    }
+    .dcBoard {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    #dcField,
+    .dcSide {
+      scroll-margin-top: 66px;
+      min-width: 0;
+    }
+    #dcField {
+      display: grid;
+      isolation: isolate;
+      position: relative;
+      gap: 6px;
+      border: 1px solid #61bcad87;
+      border-radius: 19px;
+      padding: 14px 2%;
+      background:
+        radial-gradient(ellipse at 50% 50%, #1cec8b13 0%, transparent 55%, #031d38a8 105%),
+        repeating-linear-gradient(180deg, #0e6d5e 0% 6.25%, #127764 6.25% 12.5%);
+      box-shadow:
+        inset 0 0 45px #012238aa,
+        0 5px 14px #010b204d;
+    }
+    .dcLines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      color: #afffe157;
+      pointer-events: none;
+    }
+    .dcLine {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      gap: 3px;
+    }
+    .dcLine .dcUnit,
+    .dcVacant {
+      width: 22%;
+      max-width: 112px;
+      min-width: 0;
+    }
+    .dcVacant {
+      padding: 8px 1px;
+      border: 2px dashed #ffcea7;
+      color: #fff0c2;
+      background: #322a2a66;
+      text-align: center;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+    .dcTactic,
+    .dcXI {
+      position: absolute;
+      bottom: 6%;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+      color: #c2ffe4;
+    }
+    .dcXI {
+      left: 5%;
+    }
+    .dcTactic {
+      right: 5%;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+    .dcSide {
+      background: linear-gradient(135deg, #102a52, #081933);
+      border-radius: 16px;
+      padding: 6px 10px 8px;
+      border: 1px solid #688bc856;
+      box-shadow: 0 5px 15px #02091e40;
+    }
+    .dcHead {
+      gap: 5px;
+    }
+    .dcHead button {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 8px;
+      border-radius: 9px;
+      gap: 5px;
+      background: #1c3962;
+      font-size: 13px;
+      color: #edf6ff;
+      white-space: nowrap;
+    }
+    .dcHead button:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+    .dcHead .dcSkip {
+      background: transparent;
+      color: var(--tag);
+      border: 0;
+    }
+    .dcSkip::before {
+      content: "";
+      height: 7px;
+      width: 7px;
+      border-radius: 2px;
+      background: currentColor;
+      transform: rotate(45deg);
+      margin-right: 2px;
+    }
+    [data-squad="0"] {
+      --tag: #65ffdb;
+    }
+    [data-squad="1"] {
+      --tag: #bdd2ff;
+    }
+    [data-squad="2"] {
+      --tag: #ffa598;
+    }
+    .dcHead #dcExpand {
+      margin-left: auto;
+    }
+    #dcExpand[aria-expanded="true"] {
+      color: var(--dcAccent);
+      background: #163c50;
+    }
+    .dcHead .dcArrow {
+      width: 37px;
+      padding: 0;
+    }
+    .dcBench {
+      display: flex;
+      align-items: start;
+      gap: 8px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+      scrollbar-color: #668dbd #0a1733;
+      padding: 7px 3px 6px;
+      scroll-padding-inline: 3px;
+    }
+    .dcBench .dcUnit {
+      flex: 0 0 var(--railWidth);
+      scroll-snap-align: start;
+    }
+    .dcBench .dcPick {
+      scroll-margin: 70px 0 calc(10px + var(--dcBar));
+    }
+    .dcTag {
+      display: block;
+      color: var(--tag);
+      font-size: 10px;
+      line-height: 16px;
+      letter-spacing: 0.7px;
+      border-top: 2px solid var(--tag);
+      border-radius: 2px;
+      margin: 4px 2px 0;
+      background: #03152e8a;
+      text-transform: uppercase;
+    }
+    .dcBench.dcSpread {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(var(--railWidth), 1fr));
+      gap: 12px 7px;
+      overflow: visible;
+      scroll-snap-type: none;
+    }
+    .dcSpread .dcUnit {
+      width: 100%;
+      max-width: 115px;
+      justify-self: center;
+    }
+    .dcSide:has(.dcSpread) .dcHead {
+      position: sticky;
+      top: 49px;
+      background: #102646;
+      z-index: 3;
+      border-radius: 9px;
+      padding-block: 4px;
+    }
+    .dcSpread .dcPick {
+      scroll-margin-top: 105px;
+    }
+    .dcHelp,
+    .dcFoot {
+      font-size: 13px;
+      color: var(--dcMute);
+      line-height: 1.45;
+    }
+    .dcHelp {
+      padding: 6px 3px 0;
+    }
+    .dcBoard {
+      --railWidth: clamp(82px, 10.2svh, 106px);
+    }
+    @media (min-width: 820px) {
+      .dcLine .dcUnit {
+        max-width: clamp(78px, calc(16svh - 44px), 113px);
+      }
+      #dcField {
+        padding: 10px 3%;
+        gap: 2px;
+      }
+      .dcLine:nth-of-type(3) {
+        padding-inline: 3%;
+      }
+      .dcBench .dcUnit {
+        max-width: 115px;
+      }
+      .dcBoard {
+        gap: 8px;
+      }
+    }
+    @media (max-width: 819px) {
+      .dcBoard {
+        --railWidth: clamp(78px, 21vw, 101px);
+      }
+      .dcSide {
+        padding: 5px 6px;
+      }
+      .dcHead {
+        gap: 3px;
+      }
+      .dcHead button {
+        font-size: 12px;
+        padding: 4px 6px;
+      }
+      .dcBench {
+        gap: 6px;
+      }
+      .dcSide .dcHelp {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 510px) {
+      .dcHead button {
+        font-size: 11.5px;
+        padding: 4px;
+        gap: 4px;
+      }
+      .dcHead .dcArrow {
+        width: 32px;
+      }
+      .dcHead .dcSkip:before {
+        width: 5px;
+        height: 5px;
+      }
+      .dcTag {
+        font-size: 9px;
+        letter-spacing: 0.35px;
+      }
+      .dcHead:has([data-squad="2"]) #dcExpand svg {
+        display: none;
+      }
+    }
+    @media (max-width: 380px) {
+      .dcHead .dcSkip:before,
+      #dcExpand svg {
+        display: none;
+      }
+      .dcHead:has([data-squad="2"]) button {
+        font-size: 11px;
+        padding-inline: 2px;
+      }
+      .dcHead:has([data-squad="2"]) .dcArrow {
+        width: 28px;
+      }
+    }
+    @media (min-width: 820px) and (max-height: 850px) {
+      .deckPage:has(.dcBoard) .dcClub {
+        padding-block: 5px;
+      }
+      .deckPage:has(.dcBoard) .dcViews {
+        top: 5px;
+      }
+      .deckPage:has(.dcBoard) .dcBar {
+        margin-bottom: 6px;
+      }
+      .deckPage:has(.dcBoard) {
+        padding-top: 5px;
+      }
+    }
+
+    .dcFoot {
+      margin: 12px 3px 0;
+    }
+    .dcFoot b {
+      display: inline-block;
+      background: #ac301c;
+      color: #fff;
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+    .dcFoot small {
+      font-size: 12px;
+    }
+    .dcMed {
+      width: 100%;
+      margin-top: 8px;
+    }
+    .dcUnit {
+      min-width: 0;
+      position: relative;
+      isolation: isolate;
+    }
+    .dcPick {
+      display: block;
+      width: 100%;
+      padding: 0;
+      background: none;
+      border: none;
+      color: white;
+      border-radius: 12px;
+      min-height: 0;
+      position: relative;
+      scroll-margin: 76px 0 calc(16px + var(--dcBar));
+      user-select: none;
+    }
+    .dcPick > * {
+      pointer-events: none;
+    }
+    .deckFace {
+      display: block;
+      width: 100%;
+      filter: drop-shadow(0 3px 3px #01133578);
+      overflow: visible;
+    }
+    .dcPick:hover {
+      filter: none;
+    }
+    @media (hover: hover) {
+      .dcPick:hover .deckFace {
+        filter: drop-shadow(0 0 6px #bcfafdb0);
+        transform: translateY(-2px);
+      }
+    }
+    .dcPick.dcBlocked {
+      opacity: 0.45;
+    }
+    .dcPick[aria-pressed="true"] .deckFace,
+    .dcPick.dcOver .deckFace {
+      filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #45ffde);
+    }
+    .dcPick[aria-pressed="true"]:after,
+    .dcPick.dcOver:after {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      top: 0;
+      border: 2px solid #eaffff;
+      border-radius: 50%;
+      color: #072537;
+      background: #37f2d0;
+      font-size: 16px;
+      font-weight: bold;
+      line-height: 22px;
+      width: 22px;
+      box-shadow: 0 3px 8px #102a49;
+    }
+    .dcShelf h3 {
+      font-size: 17px;
+      margin: 19px 0 10px;
+    }
+    .dcShelf h3 span {
+      color: var(--dcAccent);
+      font-size: 14px;
+    }
+    .dcShelf > div {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(164px, 47%), 1fr));
+      gap: 11px;
+    }
+    .dcBig {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+      border-radius: 15px;
+      padding: 10px;
+      background: radial-gradient(ellipse at top, #2a4875, #0c2244 75%);
+      border: 1px solid #8aa6dc42;
+    }
+    .dcBig:has([aria-pressed="true"]) {
+      border-color: #66f5ce;
+    }
+    .dcBig .deckFace {
+      width: 88%;
+      max-width: 151px;
+      margin: 0 auto 7px;
+    }
+    .dcFull,
+    .dcMeta {
+      display: block;
+    }
+    .dcFull {
+      font-size: 15px;
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+    .dcMeta {
+      font-weight: 500;
+      color: #bfd7ed;
+      font-size: 12px;
+      margin: 4px 0 9px;
+    }
+    .dcStats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--dcEdge);
+      padding-top: 7px;
+      gap: 5px;
+      font-size: 10px;
+      color: #b3cee7;
+    }
+    .dcStats b {
+      display: block;
+      font-size: 16px;
+      color: white;
+    }
+    .dcProfile {
+      background: #213e66;
+      color: #9af9df;
+      font-size: 14px;
+      border-radius: 9px;
+      min-height: 38px;
+      padding: 6px;
+    }
+    .dcSelection {
+      padding-bottom: var(--dcBar);
+      --dcBar: 104px;
+    }
+    #dcDock,
+    #dcToast {
+      position: fixed;
+      z-index: 8;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #061934f7;
+      box-shadow: 0 0 27px #0008;
+      backdrop-filter: blur(14px);
+      border: 1px solid #67f4dd;
+      border-radius: 16px;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      max-width: 850px;
+      width: calc(100% - 16px);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .dcData {
+      display: grid;
+      gap: 4px;
+      color: white;
+      min-width: 0;
+    }
+    .dcData strong {
+      font-size: 18px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .dcData span {
+      font-size: 13px;
+      color: #b8d4ef;
+    }
+    .dcData span:last-child {
+      color: #73fadc;
+    }
+    .dcData span.dcPenalty {
+      color: #ffd377;
+    }
+    .dcActions button {
+      font-size: 14px;
+      white-space: nowrap;
+      flex: 1;
+      padding: 9px 13px;
+    }
+    #dcDetail {
+      color: #062b31;
+      background: var(--dcAccent);
+    }
+    #dcToast {
+      bottom: calc(16px + var(--dcBar));
+      pointer-events: none;
+      width: max-content;
+      max-width: 92%;
+      font-size: 14px;
+      text-align: center;
+    }
+    #dcToast:empty {
+      display: none;
+    }
+    @media (min-width: 820px) {
+      .deckPage header {
+        margin: 0;
+      }
+      .dcClub {
+        padding: 12px 0 14px;
+      }
+      .dcViews {
+        position: absolute;
+        top: 12px;
+        right: 0;
+        width: 38%;
+      }
+      .dcClub .dcAverage {
+        margin-left: 10px;
+      }
+      .dcClub > div:first-of-type {
+        max-width: 34%;
+      }
+      .dcBar {
+        margin: 0 0 12px;
+        gap: 10px;
+      }
+      .dcBar select,
+      .dcBar button {
+        font-size: 15px;
+        min-height: 44px;
+      }
+      #dcTools {
+        grid-template-columns: repeat(4, 1fr);
+        margin: 0 0 10px;
+      }
+    }
+    @media (max-width: 819px) {
+      .dcBoard {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      main.deckPage {
+        max-width: 614px;
+      }
+      #dcField {
+        gap: 4px;
+        padding: 12px 1.5%;
+      }
+      .dcLine .dcUnit {
+        max-width: 99px;
+      }
+      .dcLine {
+        gap: 2px;
+      }
+      .dcXI {
+        font-size: 11px;
+      }
+      .dcTactic {
+        font-size: 14px;
+      }
+      .dcSelection {
+        --dcBar: 148px;
+      }
+      #dcDock {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 11px;
+      }
+      .dcActions {
+        gap: 6px;
+      }
+      .dcActions button {
+        padding: 7px 5px;
+      }
+      .dcData strong {
+        font-size: 16px;
+      }
+      .dcData span {
+        font-size: 12px;
+      }
+    }
+    @media (max-width: 460px) {
+      .dcTabs button {
+        font-size: 13px;
+        padding: 4px 1px;
+      }
+      .dcBar select,
+      .dcSort select,
+      .dcBar button {
+        font-size: 13px;
+        padding: 4px 2px;
+      }
+      .dcClub .crest {
+        --size: 40px;
+      }
+      .dcClub .dcAverage {
+        font-size: 21px;
+        padding: 7px;
+      }
+      .dcClub span {
+        font-size: 12px;
+      }
+      .dcBig {
+        padding: 8px;
+      }
+      .dcShelf > div {
+        gap: 8px;
+      }
+      .dcBar,
+      .dcSort {
+        gap: 5px;
+      }
+      .dcTactic,
+      .dcXI {
+        bottom: 8%;
+      }
+      .dcData span {
+        font-size: 11px;
+      }
+    }
+    @media (max-width: 355px) {
+      .dcTabs button svg {
+        display: none;
+      }
+      .dcBar select,
+      .dcBar button,
+      .dcSort select {
+        font-size: 12px;
+      }
+      .dcData span {
+        font-size: 10.5px;
+      }
+    }
+    @media (max-height: 460px) {
+      .dcSelection {
+        --dcBar: 88px;
+      }
+      #dcDock {
+        display: flex;
+        padding: 7px;
+      }
+      .dcActions button {
+        font-size: 12px;
+        padding: 5px;
+      }
+      .dcData span {
+        font-size: 11px;
+      }
+    }
+
+    .dcDelta:not(:empty) {
+      position: absolute;
+      top: 7%;
+      right: 0;
+      background: #233956;
+      border: 1.5px solid white;
+      box-shadow: 0 2px 4px #06132b70;
+      border-radius: 7px;
+      min-width: 26px;
+      padding: 3px 4px;
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .dcDelta.dcPlus {
+      background: #006550;
+      color: #a2ffdb;
+    }
+    .dcDelta.dcMinus {
+      background: #962a36;
+    }
+    .dcBig .dcDelta {
+      top: 4%;
+      right: 5%;
+    }
+    @media (max-width: 819px) {
+      .dcSort {
+        position: sticky;
+        top: 49px;
+        z-index: 3;
+        background: #0e1f42;
+        padding: 4px;
+        border-radius: 12px;
+      }
+      .dcBig .dcPick {
+        scroll-margin-top: 106px;
+      }
+      .dcDelta:not(:empty) {
+        font-size: 11px;
+        min-width: 20px;
+        padding: 2px;
       }
     }
   </style>
@@ -6072,53 +6740,501 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       arrange(order);
       return true;
     }
-    function roster(sel = null, scroll = 0) {
+    // Molduras e uniformes vetoriais compartilhados. Sem dependência de fotos ou arquivos externos.
+    const deckPalette = [
+      ["copper", "#ffe0b5", "#d88659", "#823e2b", "#381e1b"],
+      ["silver", "#f9fcff", "#a8c1db", "#597590", "#102942"],
+      ["gold", "#fff4b5", "#f1bb53", "#a86a23", "#422606"],
+      ["ice", "#dcfffa", "#4aefcf", "#0d827f", "#003137"],
+    ];
+    const deckTier = (p) => (ov(p) >= 85 ? 3 : ov(p) >= 80 ? 2 : ov(p) >= 70 ? 1 : 0);
+    const deckPos = (p) =>
+      ({ G: "GOL", Z: "ZAG", L: "LAT", V: "VOL", M: "MEI", A: "ATA", P: "PON", D: "DEF" })[p.kind] ||
+      { G: "GOL", D: "DEF", M: "MEI", A: "ATA" }[p.pos];
+    const deckRoles = { G: "GOL", D: "DEF", M: "MEI", A: "ATA" };
+    function deckDefs() {
+      const k = me().kit;
+      const shirt = "M16 87 20 74Q21 70 29 67L47 60H64L88 68Q94 71 96 77L100 87Z";
+      const mask = "M56 2L95 8 109 18V102L102 117 56 132 10 117 3 102V18L17 8Z";
+      const stripe =
+        {
+          horizontalHoops: "M12 72H100V78H12Z",
+          verticalStripes: "M29 65H40V88H29ZM50 66H62V88H50ZM72 65H83V88H72Z",
+          contrastSleeves: "M14 65H35L31 86H14ZM78 65H101V86H82Z",
+          chestBand: "M12 74H100V84H12Z",
+          pinstripes: "M30 68H32V86H30ZM42 64H44V86H42ZM55 65H57V86H55ZM68 65H70V86H68ZM80 68H82V86H80Z",
+          diagonalSash: "M27 86 70 59H88L46 86Z",
+          halfAndHalf: "M56 60H104V90H56Z",
+          solid: "M15 84H96V88H15Z",
+        }[k.pattern] || "";
+      return `<svg class=deckVectors width="0" height="0" aria-hidden="true"><defs>
+       <clipPath id="dcJersey"><path d="${shirt}"/></clipPath>
+       <clipPath id="dcCut"><path d="${mask}"/></clipPath>
+       <clipPath id="dcBust"><path d="M4 5H106V84H4Z"/></clipPath>
+       <g id="dcStrip"><path fill="${k.primary}" d="${shirt}"/><g clip-path="url(#dcJersey)"><path fill="${k.secondary}" d="${stripe}"/><path stroke="${k.detail}" stroke-width="2.4" d="M15 73 43 62M70 62 99 74"/></g></g>
+       <g id="dcKeeper"><path fill="#ff9942" d="${shirt}"/><path fill="#4d2548" d="M19 78 21 72 42 64 39 71ZM95 78 91 71 70 64 74 71Z"/></g>
+       <g id="dcBadge">${badge(me()).replace("class=crest", 'x="11" y="55" width="21" height="23"')}</g>
+       ${deckPalette
+         .map(
+           ([type, top, mid, low]) => `<linearGradient id="dc${type}" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="${mid}"/><stop offset=".22" stop-color="${top}"/><stop offset=".52" stop-color="${mid}"/><stop offset=".76" stop-color="${top}"/><stop offset="1" stop-color="${mid}"/></linearGradient>
+        <g id="dcFrame${type}">
+          <path d="${mask}" fill="url(#dc${type})" stroke="${top}" stroke-width="2.6"/>
+          <g clip-path="url(#dcCut)">
+          <path d="M1 24 35 0H70L34 18ZM36 63 109 4V58L86 76 105 52 99 35ZM3 73 45 40 2 93ZM95 124 110 88V125Z" fill="${low}" opacity=".29"/>
+          <path d="M24 85 68 12 53 57 101 0 43 91ZM5 48 63 6 33 36ZM89 72 110 39V55Z" fill="white" opacity=".35"/>
+          <path d="M4 84H109M8 104H104" stroke="${low}" opacity=".55"/>
+          <path d="M7 19 18 11 56 5 94 11 105 19V101L99 114 56 128 13 114 7 101Z" fill="none" stroke="${low}" stroke-width="1.2" opacity=".8"/>
+          <path d="M17 10 56 4 95 10M13 116 56 130 99 116" fill="none" stroke="white" stroke-width="1.6" opacity=".8"/></g>
+        </g>`,
+         )
+         .join("")}
+      </defs></svg>`;
+    }
+    function deckPortrait(p) {
+      const n = hash(p.id),
+        skin = ["#9c5131", "#ec9d66", "#ffbf88", "#81412e", "#cf7750"][n % 5],
+        hair = ["#281a27", "#151931", "#75442c", "#efb963", "#38272d"][n % 5],
+        style = hash("corte" + p.id) % 7,
+        beard = hash("barba" + p.id) % 5,
+        wide = 0.94 + (n % 9) * 0.016;
+      const cuts = [
+        "M39 34Q36 26 42 20L39 18 46 17 44 13 55 15 64 11 63 15Q77 14 73 34L69 37 67 26Q55 29 45 25L43 37Z",
+        "M39 33Q36 16 56 15Q76 16 73 34L70 37 68 25Q56 21 44 25L42 37Z",
+        "M39 36Q31 32 35 26 30 18 39 17 40 9 48 12 53 5 59 11 66 8 70 14 82 15 77 24 82 32 72 37L68 26 63 29 57 26 51 29 45 26 42 37Z",
+        "M39 35Q35 23 42 19 40 12 47 13L72 10Q78 21 69 25L72 36 68 27 47 28 43 35Z",
+        "M39 40Q28 16 54 14Q70 11 74 29L75 44 70 35 67 24Q58 21 46 32L44 28Z",
+        "M39 35Q37 17 56 17Q76 18 73 36L69 30 68 25 44 25 43 31Z",
+        "M39 36Q30 22 49 15 62 10 72 17L74 28 72 36 68 25 64 30 63 26 52 31 55 26 44 31 43 38Z",
+      ];
+      return `<g clip-path="url(#dcBust)"><g transform="translate(10 -2)">
+      <path d="M46 48H65V61L75 66 56 81 37 66 46 61Z" fill="${skin}"/>
+      <path d="M46 49H65V58L50 68 46 63Z" fill="#321523" opacity=".45"/>
+      <use href="#${p.pos === "G" ? "dcKeeper" : "dcStrip"}"/>
+      <path d="M18 86 24 72 35 70 29 78 41 74 37 86ZM93 74 77 68 80 83 65 77 59 86H98Z" fill="#08132e" opacity=".33"/>
+      <path d="M41 62 56 73 70 62" fill="none" stroke="#14203c" stroke-width="5"/><path d="M41 62 56 73 70 62" fill="none" stroke="white" stroke-width="1.8"/>
+      <path d="M70 74H77V80L73.5 82 70 80Z" fill="white" stroke="#132c48" stroke-width=".9"/>
+      <g transform="translate(56 0) scale(${wide} 1) translate(-56 0)">
+      <path d="M42 37Q33 31 38 44L43 47M70 37Q79 31 74 44L69 47" fill="${skin}" stroke="#5c3027"/>
+      <path fill="${skin}" d="M40 31Q40 18 56 18T72 31L70 49 62 58 56 60 49 58 42 50Z"/>
+      <path fill="#451726" opacity=".27" d="M40 30 44 26 46 43 54 47 55 56 65 54 59 60H51L42 51ZM68 26 71 33 69 49 66 44 62 43 67 40Z"/>
+      <path fill="#fff2bb" opacity=".24" d="M47 28 64 24 65 32 52 34ZM59 42 67 41 61 45Z"/>
+      <path d="M55 37 53 46 59 46" fill="#351026" opacity=".35"/>
+      <path fill="${hair}" d="${cuts[style]}"/>
+      <path d="M43 22Q50 16 62 19L50 20 47 23Z" fill="white" opacity=".15"/>
+      <path d="M45 36 49 35 53 37M59 37 64 35 67 36" fill="none" stroke="#33202a" stroke-width="1.9" stroke-linecap="round"/>
+      <path fill="#fff7eb" d="M45 39H53Q49 43 45 39M59 39H67Q63 43 59 39"/>
+      <g fill="#21151e"><circle cx="49.5" cy="39.3" r="1.6"/><circle cx="62.5" cy="39.3" r="1.6"/></g>
+      ${beard < 3 ? `<path fill="${hair}" opacity="${beard === 2 ? 0.4 : 0.9}" d="M41 39 47 49 51 50 54 55H59L62 50 66 49 71 40 70 51 63 59 56 62 48 59 42 51Z M48 51 55 48 63 50 64 53 56 51 48 53Z"/>` : ""}
+      <path stroke="#652c29" stroke-linecap="round" stroke-width="1.4" d="M52 51Q56 ${n % 2 ? 53 : 51} 60 51" fill="none"/>
+      </g></g></g>`;
+    }
+    function deckFace(p, slot = -1) {
+      const [tier, , , , ink] = deckPalette[deckTier(p)],
+        mismatch = slot >= 0 && role(slot) !== p.pos;
+      const label = p.name.replace(/\s*\(\d{4}\)$/, "").trim(),
+        words = label.split(" ");
+      const short = label.length <= 12 ? label : words.length > 1 ? words[0][0] + ". " + words.at(-1) : label;
+      const title = short.length > 14 ? short.slice(0, 13) + "…" : short;
+      const fit = Math.round(clamp(p.fit, 0, 100));
+      const trouble = p.hurt ? "DM · " + p.hurt + "d" : !eligible(p) ? "Suspenso" : "";
+      return `<svg class="deckFace" viewBox="0 0 112 134" aria-hidden="true" fill="${ink}" font-family="Arial,sans-serif" text-anchor="middle" font-weight="900">
+        <use href="#dcFrame${tier}"/>
+        ${deckPortrait(p)}
+        <text x="23" y="35" font-size="28" letter-spacing="-1">${ov(p)}</text>
+        <text x="23" y="49" font-size="13">${deckPos(p)}</text>
+        <use href="#dcBadge"/>
+        ${slot < 0 ? "" : `<rect x="83" y="15" width="22" height="18" rx="6" fill="${mismatch ? "#ac301c" : "#0b203c"}"/><text x="94" y="28.5" font-size="14" fill="white">${mismatch ? "!" : numbers[slot]}</text>`}
+        <text x="56" y="99" font-size="${title.length > 12 ? 13 : 15}" ${title.length > 10 ? 'textLength="91" lengthAdjust="spacingAndGlyphs"' : ""}>${esc(title)}</text>
+        ${
+          trouble
+            ? `<rect x="15" y="104" width="82" height="16" rx="4" fill="#992139"/><text x="56" y="116" font-size="13" fill="white">${esc(trouble)}</text>`
+            : `<rect x="14" y="108" width="46" height="8" rx="4" fill="#11293e"/><rect x="15.5" y="109.5" width="${fit * 0.43}" height="5" rx="2.5" fill="${fit >= 80 ? "#4dffb3" : fit >= 55 ? "#ffcf4a" : "#ff6856"}"/><text x="79" y="116" font-size="13">${fit}%</text>`
+        }
+        </svg>`;
+    }
+
+    function roster(
+      sel = null,
+      scroll = 0,
+      view = { mode: 0, offset: 0, spread: false, pos: "", sort: 0 },
+      message = "",
+    ) {
       F = [];
-      save();
+      if (arguments.length === 0) save();
       const { starters, bench, extras, unfit } = matchday();
-      const pick = (p) => {
-        if (sel && sel !== p && !swap(sel, p))
-          return alert("Troque o goleiro titular por outro goleiro. Na linha, escolha um jogador de campo.");
-        roster(sel ? null : p, scrollY);
+      const groups = [starters, bench, extras, unfit],
+        all = groups.flat();
+      const names = ["Titulares", "Banco", "Fora da lista", "Indisponíveis"];
+      const gNames = ["Banco", "Fora", "Baixas"];
+      const belongs = (p) => groups.findIndex((g) => g.includes(p));
+      const place = (p) =>
+        starters.includes(p) ? starters.indexOf(p) + (starters[0]?.pos === "G" ? 0 : 1) : -1;
+      const valid = (a, b) =>
+        eligible(a) && eligible(b) && ((place(a) < 0 && place(b) < 0) || (a.pos === "G") === (b.pos === "G"));
+      const reload = (opt = {}, y = scrollY) => roster(sel, y, { ...view, ...opt });
+      const details = (p) => {
+        const y = scrollY;
+        profile(p, () => roster(null, y, view));
       };
-      const shirt = (p, i) =>
-        btn(
-          `<span>${numbers[i]}</span><b>${esc(p.name.split(" ")[0])}</b><small>${role(i)} · ${eff(p, i)}</small>`,
-          () => pick(p),
-          "fieldMan " + (p === sel ? "chosen" : ""),
+      const fitLabel = (p) =>
+        p.hurt ? "DM · " + p.hurt + " dias" : !eligible(p) ? "Suspenso" : Math.round(p.fit) + "% físico";
+      const draw = (p, big = false) => {
+        const i = all.indexOf(p),
+          slot = place(p),
+          sk = skills(p);
+        const stats =
+          p.pos === "G"
+            ? [
+                ["REF", sk.reflex],
+                ["SAÍ", sk.rush],
+                ["REP", sk.throwing],
+                ["PAS", sk.pass],
+                ["FOR", sk.body],
+                ["RES", sk.stam],
+              ]
+            : [
+                ["VEL", sk.v],
+                ["CHU", sk.shot],
+                ["PAS", sk.pass],
+                ["CON", sk.touch],
+                ["DES", sk.def],
+                ["FOR", sk.body],
+              ];
+        const txt = esc(
+          [
+            p.name,
+            deckPos(p),
+            "Geral " + ov(p),
+            fitLabel(p),
+            names[belongs(p)],
+            slot < 0 ? "" : "Camisa " + numbers[slot] + " · " + deckRoles[role(slot)] + " " + eff(p, slot),
+          ].join(" · "),
         );
-      const area = (title, list, cls) =>
-        `<section class="group ${cls}"><h3>${title}</h3>${join(list.map((p, i) => `<div class="squadRow ${p === sel ? "chosen" : ""}">${btn(`<i>${p.pos}</i><span>${esc(p.name)}${sm(!eligible(p) ? (p.hurt ? "DM • " + p.hurt + " dias" : "Suspensão") : (cls === "starting" ? "Camisa " + numbers[i] + " · " : "") + p.fit + "% físico · " + p.age + " anos")}</span><strong>${ov(p)}</strong>`, () => eligible(p) && pick(p), "pickRow")}${btn("Ficha", () => profile(p, () => roster(null, scroll)), "viewRow")}</div>`)) || sm("Nenhum jogador disponível.")}</section>`;
+        const railIndex = big || slot >= 0 ? -1 : belongs(p) - 1;
+        return `<div class="dcUnit ${big ? "dcBig" : ""}" ${railIndex < 0 ? "" : 'data-squad="' + railIndex + '"'}>
+          <button class="dcPick" type="button" data-person="${i}" aria-label="${txt}" title="${txt}" draggable="${eligible(p)}">
+            ${deckFace(p, slot)}<span class="dcDelta" aria-hidden="true"></span>
+            ${railIndex < 0 ? "" : `<span class=dcTag aria-hidden=true>${railIndex === 0 ? "Banco " + (bench.indexOf(p) + 1) : railIndex === 1 ? "Fora" : "Baixa"}</span>`}
+            ${
+              big
+                ? `<span class="dcFull">${esc(p.name)}</span><span class=dcMeta>${p.age} anos · Moral ${p.moral}</span>
+              <span class=dcStats>${stats.map(([k, v]) => `<span><b>${Math.round(v)}</b> ${k}</span>`).join("")}</span>`
+                : ""
+            }
+          </button>
+          ${big ? btn("Ficha", () => details(p), "dcProfile") : ""}
+        </div>`;
+      };
+      const grass = `<svg aria-hidden="true" viewBox="0 0 440 510" preserveAspectRatio="none" class=dcLines fill="none" stroke="currentColor" stroke-width="1.7">
+        <rect x="10" y="10" width="420" height="490" rx="3"/><path d="M10 255H430"/><circle cx="220" cy="255" r="58"/><circle cx="220" cy="255" r="3" fill="currentColor"/>
+        ${[0, 1].map((x) => `<g transform="${x ? "rotate(180 220 255)" : ""}"><path d="M95 10V94H345V10M159 10V43H281V10M182 94Q220 134 258 94M10 25Q25 25 25 10M415 10Q415 25 430 25"/><circle cx="220" cy="72" r="2"/></g>`).join("")}
+      </svg>`;
+      // A faixa preserva a ordem de matchday. Os atalhos apenas deslocam a faixa.
+      const linesOff = [bench, extras, unfit];
+      const railMarkup = () => `<section class=dcSide id=dcSide aria-label="Jogadores fora do campo">
+        <div class=dcHead>
+          ${linesOff.map((list, k) => (list.length ? `<button class=dcSkip data-squad="${k}" aria-controls=dcRail title="Ir para ${names[k + 1].toLowerCase()}">${gNames[k]} ${list.length}${k === 0 ? "/7" : ""}</button>` : "")).join("")}
+          <button id=dcExpand aria-controls=dcRail aria-expanded="false"></button>
+          <button class=dcArrow id=dcPrev aria-controls=dcRail aria-label="Jogadores anteriores">${symbol("M15 5 8 12 15 19")}</button>
+          <button class=dcArrow id=dcNext aria-controls=dcRail aria-label="Próximos jogadores">${symbol("M9 5 16 12 9 19")}</button>
+        </div>
+        <div class=dcBench id=dcRail role="group" aria-label="Banco, fora da lista e indisponíveis">${linesOff
+          .flat()
+          .map((p) => draw(p))
+          .join("")}</div>
+        <div class=dcHelp>5 trocas por jogo · Selecione duas cartas para trocar ou arraste uma sobre a outra. Os sinais + e − mostram a diferença de nota na vaga.</div>
+        ${unfit.length ? btn("Departamento médico", medical, "dcMed") : ""}
+      </section>`;
+      function setupRail() {
+        const rail = $("dcRail"),
+          prev = $("dcPrev"),
+          nextPage = $("dcNext"),
+          exp = $("dcExpand");
+        const cards = [...rail.querySelectorAll(".dcPick")];
+        const smooth = () =>
+          opt.reduce || matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+        function controls() {
+          if (!rail.isConnected) return;
+          const max = rail.scrollWidth - rail.clientWidth;
+          prev.hidden = nextPage.hidden = !!view.spread || max <= 1;
+          prev.disabled = rail.scrollLeft <= 1;
+          nextPage.disabled = rail.scrollLeft >= max - 1;
+        }
+        function changeLayout() {
+          rail.classList.toggle("dcSpread", !!view.spread);
+          exp.setAttribute("aria-expanded", !!view.spread);
+          exp.innerHTML = view.spread
+            ? symbol("M3 7H21V17H3Z M9 7V17M15 7V17") + "Recolher"
+            : symbol("M3 3H10V10H3Z M14 3H21V10H14Z M3 14H10V21H3Z M14 14H21V21H14Z") + "Ver todos";
+          if (!view.spread) rail.scrollLeft = view.offset || 0;
+          controls();
+        }
+        exp.onclick = () => {
+          if (!view.spread) view.offset = rail.scrollLeft;
+          view.spread = !view.spread;
+          changeLayout();
+          $("dcSide").scrollIntoView({ block: "start" });
+        };
+        rail.onscroll = () => {
+          if (!view.spread) view.offset = rail.scrollLeft;
+          controls();
+        };
+        const observer = new ResizeObserver(() => {
+          if (!rail.isConnected) {
+            observer.disconnect();
+            return;
+          }
+          controls();
+        });
+        observer.observe(rail);
+        function move(dir) {
+          const step =
+            cards.length < 2
+              ? rail.clientWidth
+              : cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+          rail.scrollBy({
+            left: dir * Math.max(1, Math.floor(rail.clientWidth / step)) * step,
+            behavior: smooth(),
+          });
+        }
+        prev.onclick = () => move(-1);
+        nextPage.onclick = () => move(1);
+        rail.onkeydown = (e) => {
+          const i = cards.indexOf(e.target);
+          if (i < 0) return;
+          const to = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: cards.length - 1 }[e.key];
+          if (to == null) return;
+          e.preventDefault();
+          const target = cards[clamp(to, 0, cards.length - 1)];
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: "nearest", inline: "nearest" });
+        };
+        changeLayout();
+        document.querySelectorAll(".dcSkip").forEach((b) => (b.onclick = () => jumpRail(+b.dataset.squad)));
+      }
+      function jumpRail(k) {
+        const rail = $("dcRail"),
+          item = rail.querySelector(`.dcUnit[data-squad="${k}"]`);
+        if (!item) return;
+        if (view.spread) item.querySelector("button").scrollIntoView({ block: "start" });
+        else {
+          rail.scrollLeft += item.getBoundingClientRect().left - rail.getBoundingClientRect().left - 3;
+          view.offset = rail.scrollLeft;
+          const area = rail.getBoundingClientRect(),
+            limit = dock.hidden ? innerHeight : dock.getBoundingClientRect().top;
+          if (area.bottom > limit - 6 || area.top < 98) $("dcSide").scrollIntoView({ block: "start" });
+        }
+      }
+
+      const pill = (text, on, fn) => btn(text, fn, on ? "dcActive" : "");
+      const pitch = () => `<div class=dcBoard>
+        <section id=dcField aria-label="Escalação ${shapes[S.formation]}">
+        ${grass}
+        ${[..."AMDG"]
+          .map(
+            (r) =>
+              `<div class="dcLine">${[...roles[S.formation]]
+                .map((pos, i) => {
+                  if (pos !== r) return "";
+                  const p = starters.find((q) => place(q) === i);
+                  return p ? draw(p) : `<span class=dcVacant>${deckRoles[pos]}<br>Vaga</span>`;
+                })
+                .join("")}</div>`,
+          )
+          .join("")}
+        <span class=dcXI>${starters.length}/11 titulares</span>
+        <span class=dcTactic>${shapes[S.formation]}</span>
+        </section>
+        ${railMarkup()}
+      </div>`;
+      function gallery() {
+        const sort = [null, (a, b) => ov(b) - ov(a), (a, b) => b.fit - a.fit, (a, b) => a.age - b.age][
+          view.sort
+        ];
+        return (
+          `<div class=dcSort>
+          ${select(["Todas as posições", "Goleiros", "Defensores", "Meias", "Atacantes"], ["", "G", "D", "M", "A"].indexOf(view.pos), (i) => reload({ pos: ["", "G", "D", "M", "A"][i] }, 0))}
+          ${select(["Escalação", "Maior geral", "Melhor físico", "Mais jovens"], view.sort, (i) => reload({ sort: i }, 0))}
+        </div>` +
+          groups
+            .map((g, i) => {
+              const list = g.filter((p) => !view.pos || view.pos === p.pos);
+              if (sort) list.sort(sort);
+              return list.length
+                ? `<section class=dcShelf><h3>${names[i]} <span>${list.length}</span></h3><div>${list.map((p) => draw(p, true)).join("")}</div></section>`
+                : "";
+            })
+            .join("") +
+          (!all.some((p) => !view.pos || p.pos === view.pos) ? "<p>Nenhum atleta nessa posição.</p>" : "")
+        );
+      }
+      const avg = starters.length ? Math.round(starters.reduce((s, p) => s + ov(p), 0) / starters.length) : "–";
+      const symbol = (d) =>
+        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
       page(
         "Meu elenco",
-        tactics() +
-          row(
-            btn("Melhor time", () => best(), "mint"),
-            btn("Treinos", () => training(0, 0, roster)),
-            btn("Base", academy),
-            btn("Elenco completo", () => squadBook(S.id, roster)),
-            btn("Departamento médico", medical),
-          ) +
-          `<div class=matchInfo><strong>${starters.length}/11 titulares</strong><strong>${bench.length}/7 reservas</strong><span>5 trocas</span></div>
-        <div class=swapTip>${sel ? `<b>${esc(sel.name)}</b> · Escolha com quem trocar. ${btn("Cancelar", () => roster(null, scrollY))}` : "Toque em dois nomes para trocar. Escolha os sete do banco entre os atletas disponíveis."}</div>
-        <div class=squadLayout><div><div class=tacticPitch>${join([..."AMDG"].map((r) => `<div>${join(starters.map((p, i) => (role(i) === r ? shirt(p, i) : "")))}</div>`))}</div>
-        ${area("Banco de reservas · " + bench.length + "/7", bench, "reserves")}
-        ${area("Fora da lista · " + extras.length, extras, "outside")}
-        ${unfit.length ? area("Indisponíveis", unfit, "unfit") : ""}</div>
-        <div>${area("Titulares · " + starters.length + "/11", starters, "starting")}
-        ${sm("O campo mostra a nota na posição. A lista mostra o overall do jogador.")}
+        deckDefs() +
+          `<div class=dcRoot>
+        <div class=dcClub>${badge(me())}<div><strong>${N(S.id)}</strong><span>${main().length} profissionais · ${unfit.length} ${unfit.length === 1 ? "baixa" : "baixas"}</span></div><div class=dcAverage><span>GER</span>${avg}</div></div>
+        <div class="dcTabs dcViews">
+          ${pill(symbol("M3 4H21V20H3ZM12 4V20M3 9H6V15H3M21 9H18V15H21M12 9a3 3 0 1 0 .01 6 3 3 0 1 0-.01-6") + "Escalação", !view.mode, () => reload({ mode: 0 }, 0))}
+          ${pill(symbol("M8 5L21 3V19L8 21Z M5 5H3V19H5 M11 15L18 14 M11 9L16 8") + "Cartas", !!view.mode, () => reload({ mode: 1 }, 0))}
+          <button id=dcManage aria-expanded="false" aria-controls="dcTools">Gestão ${symbol("M6 9L12 15 18 9")}</button>
+        </div>
+        <div id=dcTools hidden>${btn("Treinos", () => training(0, 0, roster)) + btn("Base", academy) + btn("Elenco completo", () => squadBook(S.id, roster)) + btn("Departamento médico", medical)}</div>
+        <div class=dcBar>${select(shapes, S.formation, (i) => {
+          S.formation = i;
+          save();
+          reload();
+        })}
+          ${select(["Defensiva", "Equilibrada", "Ofensiva"], S.mind, (i) => {
+            S.mind = i;
+            save();
+          })}
+          ${btn(
+            "Melhor time",
+            () => {
+              best(false);
+              save();
+              roster(null, 0, view, "Escalação atualizada.");
+            },
+            "dcAuto",
+          )}</div>
+        ${view.mode ? gallery() : pitch()}
+        <div class=dcFoot>GER é a média dos titulares. A barra indica o físico. <b>!</b> indica um jogador fora de posição.
         ${
           away().length
             ? sm(
-                "Emprestados • " +
+                "Emprestados · " +
                   away()
                     .map((p) => esc(p.name))
                     .join(", "),
               )
             : ""
         }
-        ${S.realLabels ? sm("Idades, atributos e contratos são simulados.") : ""}</div></div>`,
+        ${S.realLabels ? sm("Ilustrações originais. Idades, atributos e contratos são simulados.") : ""}</div>
+        <div id=dcDock aria-live="polite" hidden></div><div id=dcToast role=status></div>
+      </div>`,
       );
+      $("app").className = "deckPage";
+      $("dcManage").onclick = () => {
+        $("dcTools").hidden = !$("dcTools").hidden;
+        $("dcManage").setAttribute("aria-expanded", !$("dcTools").hidden);
+      };
+      document
+        .querySelectorAll(".dcBar select,.dcSort select")
+        .forEach((el, i) =>
+          el.setAttribute("aria-label", ["Formação", "Mentalidade", "Filtrar posição", "Ordenar cartas"][i]),
+        );
+      const buttons = [...document.querySelectorAll(".dcPick")],
+        dock = $("dcDock"),
+        toast = $("dcToast");
+      if (!view.mode) setupRail();
+      let timer;
+      function notify(msg) {
+        clearTimeout(timer);
+        toast.textContent = msg;
+        timer = setTimeout(() => (toast.textContent = ""), 2600);
+      }
+      function choose(p) {
+        if (!eligible(p)) return details(p);
+        toast.textContent = "";
+        if (sel && sel !== p) return exchange(sel, p);
+        sel = sel === p ? null : p;
+        refresh();
+        const selected = buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+        if (!selected) return;
+        const limit = dock.getBoundingClientRect().top - 6;
+        if (!view.mode && !view.spread) {
+          const bottom = $("dcRail").getBoundingClientRect().bottom;
+          const top = Math.min($("dcField").getBoundingClientRect().top, selected.getBoundingClientRect().top);
+          if (bottom > limit && bottom - top <= limit - 58) window.scrollBy(0, bottom - limit);
+        }
+        if (selected.getBoundingClientRect().bottom > limit)
+          selected.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+      function exchange(a, b) {
+        if (a === b) return;
+        if (!valid(a, b) || !swap(a, b)) return notify("O goleiro titular só troca com outro goleiro.");
+        save();
+        const y = scrollY;
+        roster(null, y, view, `${a.name} ⇄ ${b.name}`);
+        document.querySelector(`[data-person="${all.indexOf(b)}"]`)?.focus({ preventScroll: true });
+      }
+      function refresh() {
+        for (const el of buttons) {
+          const p = all[+el.dataset.person];
+          el.setAttribute("aria-pressed", p === sel);
+          const delta = el.querySelector(".dcDelta");
+          delta.textContent = "";
+          if (sel && sel !== p && valid(sel, p)) {
+            // Variação na vaga do titular, levando em conta a posição e a fase do atleta.
+            const from = place(sel),
+              to = place(p);
+            if (from >= 0 || to >= 0) {
+              const i = from >= 0 ? from : to;
+              const diff = Math.round(from >= 0 ? eff(p, i) - eff(sel, i) : eff(sel, i) - eff(p, i));
+              delta.textContent = (diff > 0 ? "+" : "") + diff;
+              delta.className = "dcDelta " + (diff > 0 ? "dcPlus" : diff < 0 ? "dcMinus" : "");
+            }
+          }
+          el.classList.toggle("dcBlocked", !!sel && sel !== p && !valid(sel, p) && eligible(p));
+        }
+        dock.hidden = !sel;
+        document.querySelector(".dcRoot").classList.toggle("dcSelection", !!sel);
+        if (!sel) {
+          dock.innerHTML = "";
+          return;
+        }
+        const i = place(sel),
+          mismatch = i >= 0 && role(i) !== sel.pos;
+        dock.innerHTML = `<div class=dcData>
+          <strong>${esc(sel.name)}</strong>
+          <span>${deckPos(sel)} · GER ${ov(sel)} · ${sel.age} anos · Moral ${sel.moral} · ${fitLabel(sel)}</span>
+          <span class="${mismatch ? "dcPenalty" : ""}">${i >= 0 ? "Nº " + numbers[i] + " · " + deckRoles[role(i)] + " " + eff(sel, i) : names[belongs(sel)]} · ${mismatch ? "Fora de posição" : "Toque em outra carta para trocar"}</span>
+          </div><div class=dcActions>
+          ${view.mode ? "" : `<button id=dcJump>${i >= 0 ? "Banco" : "Campo"}</button>${extras.length ? `<button id=dcOther>${extras.includes(sel) ? "Banco" : "Fora"}</button>` : ""}`}
+          <button id=dcDetail>Ficha</button><button id=dcCancel>Cancelar</button></div>`;
+        $("dcCancel").onclick = () => {
+          sel = null;
+          refresh();
+        };
+        $("dcDetail").onclick = () => details(sel);
+        if ($("dcJump"))
+          $("dcJump").onclick = () => (i >= 0 ? jumpRail(0) : $("dcField").scrollIntoView({ block: "start" }));
+        if ($("dcOther")) $("dcOther").onclick = () => jumpRail(extras.includes(sel) ? 0 : 1);
+      }
+      let drag = null;
+      for (const el of buttons) {
+        const p = all[+el.dataset.person];
+        el.onclick = () => choose(p);
+        if (!eligible(p)) continue;
+        el.ondragstart = (e) => {
+          drag = p;
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", p.id);
+        };
+        el.ondragover = (e) => {
+          if (drag && drag !== p && valid(drag, p)) {
+            e.preventDefault();
+            el.classList.add("dcOver");
+          }
+        };
+        el.ondragleave = () => el.classList.remove("dcOver");
+        el.ondragend = () => {
+          drag = null;
+          buttons.forEach((b) => b.classList.remove("dcOver"));
+        };
+        el.ondrop = (e) => {
+          e.preventDefault();
+          el.classList.remove("dcOver");
+          if (drag) exchange(drag, p);
+          drag = null;
+        };
+      }
+      refresh();
+      if (message) notify(message);
       scrollTo(0, scroll);
     }
 
