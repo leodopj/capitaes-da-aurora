@@ -3741,6 +3741,255 @@
       font-size: 14px;
       color: #e1eeff;
     }
+  /* A central usa navegação lateral. O campo e os controles têm layout próprio. */
+main.dashboard,main.career:not(:has(#game)){max-width:1220px}
+.hubNav{display:none}
+.hubGroup{display:contents}
+.hubGroup>*{grid-column:span 2;min-width:0;margin:0}
+.hubGroup>.duel,.hubGroup>article{grid-column:span 4;grid-row:span 2}
+.hubGroup>.alerts{grid-column:span 4}
+@media(min-width:1001px){
+ .dashboard .panelGrid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-flow:dense}
+ .dashboard .tile{justify-content:center}
+ .dashboard .clubbar{padding-block:8px}
+ .career:has(.athletePanel) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:1000px),(max-height:550px){
+ .dashboard{padding:7px 10px}
+ .dashboard .panelGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;padding-bottom:5px;overscroll-behavior-x:contain}
+ .panelGrid>.hubGroup{display:grid;gap:9px;flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,1fr));scroll-snap-align:start;scroll-snap-stop:always}
+ .hubGroup>*{grid-column:span 1}
+ .hubGroup>.duel,.hubGroup>article,.hubGroup>.alerts{grid-column:span 2}
+ .hubNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}
+ .hubNav button,.career .leagueBar button{font-size:25px;line-height:1;border-radius:10px;padding:2px 18px;min-height:38px;color:#61f6d9}
+ .dashboard .statstrip{margin-bottom:4px}
+ .dashboard .tile{padding:11px}
+ .dashboard .tileTitle{font-size:14px}
+ .dashboard .planfield{display:none}
+ .dashboard .duel .row{margin:2px 0}
+ .dashboard .tileTitle>span{display:none}
+}
+@media(max-width:620px){
+ .panelGrid>.hubGroup{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hubGroup>.duel,.hubGroup>article{grid-row:auto}
+}
+@media(orientation:portrait) and (max-width:1000px){
+ .dashboard .statstrip:after{content:"↻ Vire o celular para ver a carreira na horizontal";flex-basis:100%;font-size:12px;color:#8af2df;text-align:center}
+ .dashboard .statstrip{flex-wrap:wrap;gap:4px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ main.dashboard,main.career:not(:has(#game)){padding:5px max(10px,env(safe-area-inset-right)) 9px max(10px,env(safe-area-inset-left))}
+ .dashboard .clubbar{padding:3px 10px;gap:8px}
+ .dashboard .clubName b{font-size:16px}
+ .dashboard .clubName small{display:inline;font-size:12px;margin-left:9px}
+ .dashboard .clubbar .crest{--size:34px}
+ .dashboard .clubbar button,.career>header button{min-height:36px;padding:5px 9px}
+ .dashboard .statstrip{padding:4px 10px;font-size:12px}
+ .dashboard .hubNav{margin:2px 0 5px;font-size:14px}
+ .dashboard .duel{padding:7px 10px;gap:3px}
+ .dashboard .duel .crest{--size:32px}
+ .dashboard .duel .pre{font-size:13px}
+ .dashboard .duel select,.dashboard .duel button{min-height:35px;padding:6px;font-size:13px}
+ .dashboard .duel small,.dashboard .tile small{font-size:12px;margin:1px 0}
+ .career>header{margin:0;padding:3px 0}
+ .career>header b{font-size:16px}
+ .career>article{margin:8px 0;padding:11px}
+ .career td,.career th{font-size:13px;padding:4px}
+}
+article .athletePanel b,article .drillBar b{color:#006455}
+article .athletePanel .attributeGrid span{border-color:#14294923}
+article .athletePanel .attributeGrid b{color:#142949}
+article .drillOptions button.mint{background:#007363;color:white}
+@media(min-width:730px){
+ .career .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .career .duo>article{margin:5px 0}
+ .career .duo>article:first-child:has(.drillOptions){position:sticky;top:70px}
+}
+.athletePanel{display:grid;grid-template-columns:clamp(94px,29%,155px) minmax(0,1fr);gap:clamp(9px,2vw,21px);align-items:center;margin:12px auto;max-width:590px;text-align:left}
+.athletePanel strong{font-size:clamp(16px,3vw,23px);overflow-wrap:anywhere;display:block}
+.athletePanel small{margin:4px 0}
+.athletePanel b,.drillBar b{color:#72ffda;font-size:13px}
+.attributeGrid,.drillOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:10px 0}
+.attributeGrid span{display:flex;align-items:center;justify-content:space-between;gap:3px;border-bottom:1px solid #ffffff21;padding:4px 1px;font-size:clamp(11px,2.7vw,14px)}
+.attributeGrid b{color:white}
+.drillBar{font-size:13px;margin:7px 0}
+.drillBar progress{display:block;width:100%;height:9px;accent-color:#49e6c1;margin-top:3px}
+.drillRow{width:100%;text-align:left;margin-top:6px}
+@media(max-width:370px){.attributeGrid{grid-template-columns:1fr;gap:0}.attributeGrid span{padding:1px}}
+.leagueBar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;margin:7px 0;background:linear-gradient(115deg,#143666,#0b2350);border-radius:13px;align-items:center;padding:4px}
+.leagueBar select{width:100%;text-align:center;background:#123159;border-color:transparent;text-align-last:center;font-size:clamp(13px,2.65vw,19px);min-height:42px;padding:3px}
+.leagueBar button{font-size:26px;line-height:1;min-width:44px;color:#58efd0}
+.rankTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rankLine{display:grid;grid-template-columns:34px 1.3fr 1fr 100px;gap:5px;text-align:left;align-items:center;width:100%;font-size:14px;overflow-wrap:anywhere;padding:8px}
+.rankLine>:last-child{text-align:right}
+article button.rankLine{border:0;background:transparent;border-radius:6px}
+article button.rankLine:nth-child(even){background:#e3edff}
+article button.rankLine.myRank{background:#91efd7;color:#073f42}
+article button.rankLine:hover{box-shadow:inset 0 0 0 2px #2681b0}
+@media(max-width:580px){.rankLine{grid-template-columns:22px 1.2fr 1fr 32px;font-size:12px;padding:6px 3px}.rankTabs button{font-size:12px;padding:5px 2px}.rankTitle b:last-child{font-size:0}.rankTitle b:last-child:after{content:"Total";font-size:12px}.leagueBar select{appearance:none}}
+.staffSetup,.staffInfo{display:flex;align-items:center;gap:14px}
+.staffSetup>div:last-child{flex:1;min-width:0}
+.staffSetup label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;font-weight:700;font-size:14px;margin:4px 0}
+.staffSetup label select,.staffSetup #coach{min-width:0;max-width:100%;width:min(100%,240px);font-size:14px}
+.staffLook{flex-shrink:0;display:block}
+.staffInfo{background:#0e2a52;border-radius:13px;margin:9px 0;padding:6px 16px;color:#fff}
+.staffInfo .staffLook{height:65px;width:44px}
+.clubbar .staffLook{width:36px;height:54px}
+@media(max-width:550px){.staffSetup{gap:9px}.clubbar .staffLook{width:25px;height:42px}.dashboard .clubbar{gap:5px;padding-inline:6px}.dashboard .clubName{min-width:0;overflow-wrap:anywhere}}
+@media(max-height:550px) and (orientation:landscape){
+ .clubbar .staffLook{height:39px;width:26px}
+ .dashboard .clubbar{height:45px}
+ .dashboard .duel .versus b{font-size:16px}
+ .dashboard .duel .pre small{font-size:11px}
+ .dashboard .duel .versus{margin:3px 0}
+ .dashboard .duel .tileTitle{font-size:12px}
+ .dashboard .tile .dateRow{font-size:12px}
+}
+
+@media(min-width:730px){
+ .marketDetail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .marketDetail .athletePanel{margin-top:2px}
+ .marketDetail article{margin:5px 0 10px}
+ .marketDetail .tradeHint{margin:6px 0}
+ .marketDetail article button{width:100%}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .marketDetail article,.career .duo article{padding:9px 12px}
+ .marketDetail small,.career .duo small,.marketDetail .tradeHint,.marketDetail .tradeBlock{font-size:12px}
+ .career .duo>article:first-child:has(.drillOptions){position:static}
+ .career .athletePanel{margin:5px auto;grid-template-columns:28% minmax(0,1fr)}
+ .career .athletePanel strong{font-size:17px}
+ .career .attributeGrid{margin:3px 0}
+ .career .attributeGrid span{font-size:12px;padding:2px 0}
+ .career .drillOptions button,.marketDetail button{font-size:13px;min-height:38px;padding:6px}
+ .dashboard .duel .versus .crest{--size:30px}
+ .dashboard .duel .versus{gap:4px}
+ .dashboard .agenda .dateRow{margin:0}
+ .dashboard .agenda .crest{--size:20px}
+ .dashboard .hubGroup .tile{gap:4px;padding:9px}
+}
+
+.staffSetup [hidden]{display:none!important}
+@media(orientation:landscape) and (max-width:620px){
+ .panelGrid>.hubGroup:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .hubGroup .tile .tileTitle{font-size:12px}
+ .hubGroup .tile .dateRow em{display:none}
+ .dashboard .clubName small{display:block;white-space:normal;margin:1px 0}
+ .dashboard .clubName{min-width:0;overflow-wrap:anywhere}
+ .dashboard .clubbar{height:auto}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .staffSetup #customStaff:not([hidden]){display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
+ .staffSetup #customStaff label{display:block;min-width:0}
+ .staffSetup #customStaff select,.staffSetup #customStaff #coach{display:block;width:100%;padding:6px;min-height:39px;margin-top:4px}
+}
+
+  /* Listas de contratação e pesquisa */
+.marketIntro,.marketCount,.marketFilters{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0 12px
+}
+.marketIntro small{flex:1 1 220px;color:#d2e6ff;opacity:1;margin:0}
+.marketIntro small b{color:#7cf7da}
+.marketRules{color:#accdf5;font-size:13px}
+.marketRules summary{cursor:pointer;padding:7px 0;font-weight:650}
+.marketRules[open]{flex-basis:100%}
+.marketFilters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+.marketFilters select,.marketFilters button,.marketIntro button{width:100%;min-width:0;min-height:41px;padding:8px;font-size:14px}
+.marketIntro button{width:auto;padding-inline:16px}
+.marketCount{justify-content:space-between;color:#cbdefb;font-size:13px;font-weight:600}
+.marketCount b{color:#fff}
+.marketGallery{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(345px,100%),1fr));gap:13px;align-items:stretch
+}
+.marketPlayer{
+  position:relative;min-width:0;display:flex;flex-direction:column;gap:10px;text-align:left;
+  border:1px solid #45659b;border-radius:16px;padding:13px;
+  background:radial-gradient(ellipse at 10% 20%,#305791 0%,transparent 52%),linear-gradient(133deg,#1d3a6f,#102544 92%);
+  box-shadow:inset 0 1px 0 #b6e5ff16,0 3px 8px #020d2444;
+  color:#fff;font-size:14px;line-height:1.2;overflow-wrap:anywhere;font-variant-numeric:tabular-nums
+}
+.marketPlayer:focus-visible,.marketPlayer:hover{border-color:#5df3d6}
+.marketPlayer>span{width:100%}
+.marketBio{display:grid;grid-template-columns:36% minmax(0,1fr);gap:12px;align-items:center}
+.marketArt{display:block;align-self:center}
+.marketArt .deckFace{max-width:160px;margin:auto}
+.marketInfo{display:grid;min-width:0;gap:4px}
+.marketInfo>strong{font-size:18px;letter-spacing:-.35px;line-height:1.12}
+.marketClub{color:#d2e4ff;font-size:13px;font-weight:500}
+.marketRole{color:#74f7d8;font-size:12px;font-weight:800}
+.marketSkills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;margin-top:3px}
+.marketSkills>span{display:flex;justify-content:space-between;align-items:center;gap:2px;padding:4px 0;
+  font-size:12px;color:#c6dbf0;font-weight:500;border-top:1px solid #b8d6f326}
+.marketSkills b{color:white;font-size:14px;font-weight:800}
+.marketTerms{display:grid;grid-template-columns:1.15fr 1fr 1fr;background:#06193699;
+  border-radius:10px;padding:8px 0;margin-top:auto;text-align:center}
+.marketTerms>span{font-size:12px;color:#c6ddfa;font-weight:500}
+.marketTerms>span+span{border-left:1px solid #7497bf42}
+.marketTerms b{display:block;margin-top:2px;font-size:15px;color:white}
+.marketTerms>span:nth-child(2) b{color:#72f5d4}
+.marketNotes{font-size:12px;color:#c2d7f3;font-weight:500}
+.marketAction{display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:10px;
+  min-height:39px;background:#48edce;color:#05233b;font-weight:800;padding:6px 13px}
+.marketAction span:last-child{font-size:23px;line-height:1}
+.scout.marketSearch{display:grid;grid-template-columns:minmax(0,2fr) minmax(105px,1fr) auto;align-items:end}
+.marketSearch>label:first-child{grid-column:auto}
+.marketSearch>button{min-height:39px;padding:7px 12px;font-size:14px}
+.marketSearch .advancedSearch{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.advancedSearch>label:first-child{grid-column:auto}
+.marketSearch .advancedSearch[hidden]{display:none}
+#found>.row{justify-content:flex-end;margin:8px 0}
+#found>.row small{margin-right:auto;flex:auto}
+#found>.row button{flex:none;min-height:36px;padding:5px 14px;font-size:14px}
+.dealPlayer{display:grid;grid-template-columns:98px minmax(0,1fr);gap:14px;align-items:center;margin-bottom:10px}
+.dealPlayer b{font-size:19px}
+@media(max-width:760px){
+ .marketGallery{grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:10px}
+ .marketPlayer{padding:11px;gap:8px}
+ .marketBio{gap:9px}
+ .marketInfo>strong{font-size:16px}
+ .marketSkills>span{font-size:11px}
+ .marketSkills{column-gap:7px}
+ .marketFilters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .marketFilters button{grid-column:1/-1}
+ .marketIntro small{flex-basis:100%}
+ .marketSearch .advancedSearch{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:580px){
+ .scout.marketSearch{grid-template-columns:minmax(0,1fr) auto}
+ .marketSearch>label:first-child{grid-column:1/-1}
+ .marketIntro{justify-content:space-between}
+ .marketIntro button{font-size:13px;padding-inline:10px}
+ .marketRules{font-size:12px}
+ .marketCount{margin:6px 0 9px}
+ #found>.row{gap:6px}
+ #found>.row small{font-size:12px}
+ #found>.row button{font-size:13px;padding:5px 9px}
+}
+@media(max-width:355px){
+ .marketBio{grid-template-columns:33% minmax(0,1fr)}
+ .marketSkills>span{flex-direction:column;align-items:start}
+ .marketIntro{gap:4px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .marketIntro,.marketFilters,.marketCount{margin:5px 0 8px}
+ .marketIntro small{flex:1;font-size:12px;min-width:130px}
+ .marketIntro button,.marketFilters select,.marketFilters button{min-height:35px;padding:6px 9px;font-size:13px}
+ .marketFilters{grid-template-columns:repeat(4,minmax(0,1fr)) auto}
+ .marketFilters button{grid-column:auto}
+ .marketSearch{padding:7px 10px}
+ .marketPlayer{gap:7px;padding:10px}
+ .marketArt .deckFace{max-width:124px}
+ .marketSkills>span{padding:3px 0}
+ .marketTerms{padding:6px 0}
+}
+.scout.marketSearch label{line-height:1.25}
+.scout.marketSearch label input,.scout.marketSearch label select{line-height:1.25}
+.marketPending{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-top:10px}
+.marketPending .resumeDeal{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;text-align:left;gap:10px;line-height:1.3}
+.marketPending button{font-size:14px;padding:7px}
+.marketPending small{font-size:12px}
+@media(max-width:410px){.marketPending .resumeDeal{grid-template-columns:64px minmax(0,1fr);font-size:13px}}
+
   </style>
   <main id="app"></main>
   <script>
@@ -4464,6 +4713,59 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       me = () => C(S.id),
       next = () => S.games.find((g) => !g.score && g.ids.includes(S.id)),
       rnd = (k) => rng(S.seed + "-" + S.year + "-" + k);
+    // Referência de 25/12/2026, com anúncios para a próxima temporada.
+    const headCoaches=["Renato Gaúcho", "Joaquín Papa", "Abel Ferreira", "Artur Jorge", "Clarence Seedorf", "Pedro Emanuel", "Marcão", "Rafael Guanaes", "Eduardo Domínguez", "Cuca", "Rogério Ceni", "Odair Hellmann", "Jair Ventura", "Paulo Pezzolano", "Fábio Matias", "Alex de Souza", "Roger Silva", "Vinícius Bergantin", "Bruno Pivetti", "Ricardo Catalá", "Luizinho Lopes", "Alberto Valentim", "Umberto Louzer", "Eduardo Baptista", "Enzo Maresca", "Mikel Arteta", "Andoni Iraola", "Michael Carrick", "Xabi Alonso", "Unai Emery", "Matthias Jaissle", "Roberto De Zerbi", "José Mourinho", "Diego Simeone", "Hansi Flick", "Iñigo Pérez", "Pellegrino Matarazzo", "Jagoba Arrasate", "Eder Sarabia", "José Alberto López", "Vincent Kompany", "Niko Kovač", "Carles Martínez Novell", "Martín Demichelis", "Adi Hütter", "Sebastian Hoeneß", "Daniel Thioune", "Julian Schuster", "Cristian Chivu", "Ruben Amorim", "Luciano Spalletti", "Gian Piero Gasperini", "Maurizio Sarri", "Gennaro Gattuso", "Paolo Vanoli", "Cesc Fàbregas", "Luis Enrique", "Bruno Génésio", "Filipe Luís", "Walid Regragui", "Olivier Pantaloni", "Didier Digard", "Vítor Matos", "Jens Berthel Askou", "Kily González", "Wilfried Nancy", "Pat Noonan", "B. J. Callaghan", "Eric Quill", "Greg Vanney", "Brian Schmetzer", "André Jardine", "Leonardo Ponzio", "Rodolfo Arruabarrena", "Jorge Almirón", "Gustavo Quinteros", "Alfredo Berti", "Leonardo Madelón", "Marcelo Méndez", "Daniel Carreño", "", "", "Daniel Garnero", "Fernando Gago", "Lucas Bovaglio", "Víctor Rivero", "Luis Amaranto Perea", "Alberto Gamero", "Pablo Peirano", "Lucas González", "Pablo Sánchez", "Gustavo Costas", "Lucas Barrios", "Ariel Galeano", "Fabián Bustos", "Claudio Biaggio", "Pablo Guede", "Roberto Mosquera", "Diego Martínez", "Guillermo Sanguinetti", "Sergio Pellicer", "Alejandro Restrepo", "Antônio Carlos Zago", "Álvaro Recoba", "Eduardo Saragó", "Marco Silva", "Ivan Leko", "Míchel", "Martin O'Neill", "Danny Röhl", "Okan Buruk", "Francesco Farioli", "Vítor Bruno", "Peter Bosz", "Paulo Fonseca", "Sipke Hulshoff (interino)", "Dirk Kuyt (interino)", "Maurício Barbieri", "Thiago Gomes", "Vitor Jaime", "Rogério Zimmermann", "", "Gabriel Dutra (ref. 2026)", "Marquinhos Santos", "Gilson Kleina", "Enderson Moreira", "Matheus Costa", "Moacir Júnior", "Rui Sacramento (ref. 2026)", "Guila Bossler", "Higo Magalhães", "Bernardo Franco", "Kleberson", "Rafael Lacerda", "Marcelo Martelotte", "Edu Silva", "Zé Ricardo", "Emerson Matheus (ref. 2026)", "Juan Pablo Vojvoda", "Ricardo Lima", "", "Guto Ferreira", "José Cruz Morante", "Felipe Surian", "Itamar Schülle", "Jaelson Marcelino", "Ignácio Neto", "Emerson Almeida", "", "Mozart", "Vagner Mancini", "Cauan de Almeida", "Cláudio Tencati", "", "Eduardo Barros", "Ivan Campanari", "Rogério Corrêa", "Fabian Hürzeler", "Daniel Farke", "Keith Andrews", "Sergej Jakirović", "Marco Rose", "Oliver Glasner", "David Moyes", "Frank Lampard", "Régis Le Bris", "Álvaro Arbeloa", "Thomas Frank", "Gary O'Neil", "Manuel Pellegrini", "Luis García", "Edin Terzić", "Quique Sánchez Flores", "Beñat San José", "Antonio Hidalgo", "Javier Aguirre", "José Bordalás", "Claudio Giráldez", "Luís Castro", "Eduardo Coudet", "Francis Bravo (interino)", "Manuel Baum", "Vincent Wagner", "Christian Ilzer", "René Wagner", "Urs Fischer", "Merlin Polzin", "Ralf Kettemann", "Miron Muslić", "Jess Thorup", "Alexander Blessin", "Massimiliano Alvini", "Raffaele Palladino", "Massimiliano Allegri", "Ignazio Abate", "Ivan Jurić", "Fabio Pisacane", "Daniele De Rossi", "Roberto D'Aversa", "Gianpiero Pinzi (interino)", "Paolo Zanetti", "Davide Nicola", "Alberto Gilardino", "Liam Rosenior", "Carlos Vicens", "Davide Ancelotti", "Alexandre Dujeux", "Julien Lachuer", "Patrick Videira", "Stéphane Dumont", "Will Still", "Stéphane Gilli", "Valérien Ismaël", "Marko Mitrović", "Gregg Berhalter", "Dean Smith", "Ryan Richter", "Laurent Courtois (interino)", "Michael Bradley", "Lee Johnson", "Brian Priske", "Gerardo Martino", "Oscar Pareja", "Juan Guerra", "Jesper Sørensen", "Yoann Damet", "Bruce Arena", "Ben Olsen", "Martí Cifuentes", "Pablo Mastroeni", "Cameron Knowles", "Matt Wells", "Mikey Varas", "Jim Curtin", "", "Fernando da Silva", "Roberto Fonseca", "Carlos Leiria", "Alexander Medina", "Guillermo Barros Schelotto", "Jadson Viera", "Omar De Felippe", "Rubén Darío Insúa", "Mauricio Pellegrino", "Andrés Rodríguez", "Damián Santín", "Fernando Ortiz", "Francisco Meneghini", "David González", "Jorge Bava", "Francisco Arce", "Víctor Bernay", "Miguel Rondelli", "Richard Pellejero", "Pablo Trobbiani", "Gustavo Álvarez", "Ezequiel Medrán", "Pablo Godoy", "Cristian Díaz", "", "Dayler Gutiérrez", "Noel Sanvicente", "Daniel Farías", "Giovanny Romero", "Leonardo González", "Franclim Carvalho", "Timmy Simons", "Lee-Roy Echteld", "Rik De Mil", "John van den Brom"];
+    function managerFor(id,choice){
+      if(!choice && S?.id===id && S.coach)return {...S.manager,name:S.coach};
+      if(typeof choice==="string")choice={name:choice};
+      if(choice&&!choice.real)return {...choice,name:String(choice.name||"").trim()||"Técnico Aurora"};
+      const club=C(id);
+      const name=typeof club?.coach==="string" ? club.coach : (club?.name===original.clubs[id]?.name?headCoaches[id]:null);
+      return {name:name||"Técnico a confirmar",look:0,kit:1,real:true};
+    }
+    // Miniatura genérica da comissão, sem retratos de pessoas reais.
+    function managerArt(m){
+      const look=m?.look||0,kit=m?.kit||0,skin=["#cb8053","#82432f","#f4ba8e","#ae5d3e"][look],
+        hair=["#241d25","#1c1a24","#e4e3de","#42231f"][look],
+        cloth=["#eff7ff","#173457","#4f545f","#161a27","#1f9c91","#933445"][kit],suit=kit>0&&kit<4;
+      return `<svg class="staffLook" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 96" width="64" height="96" aria-hidden="true">
+        <ellipse cx="32" cy="90" rx="23" ry="4" fill="#06182d55"/>
+        <path d="M17 58H47L45 87H35L32 66L29 87H19Z" fill="#182136" stroke="#071426" stroke-width="2"/>
+        <path d="M16 86H29V91H12Q12 87 16 86M35 86H48Q52 87 52 91H35" fill="#10101f"/>
+        <path d="M22 34L11 40 7 59 14 62 18 49 17 64H47L46 49 50 62 57 59 53 40 42 34Z" stroke="#08172b" stroke-width="2" fill="${cloth}"/>
+        <path d="M7 59l7 2-1 7H8ZM50 61l7-2-1 9h-5Z" fill="${skin}"/>
+        ${suit?'<path d="M21 35L32 58 43 35" fill="#fff"/><path d="M31 38L29 49 32 55 35 49 33 38" fill="#c23f50"/><path d="M20 36L18 44 32 58 46 44 44 36" fill="none" stroke="#8092a8" stroke-width="2"/>':kit>=4?'<path d="M20 31Q9 35 21 41L32 45 43 41Q55 35 44 31" fill="#102646"/><path d="M29 44V53M35 44V50M23 60L26 55H38L41 60" stroke="white" fill="none" stroke-width="1.5"/>':'<path d="M21 35L29 44 32 39 35 44 43 35M37 48H43" fill="none" stroke="#698fab" stroke-width="2"/>'}
+        <rect x="18" y="7" width="28" height="31" rx="11" fill="${skin}"/>
+        <path d="${['M17 23V11L24 4H46L47 20 41 13 22 16 20 24Z','M17 21Q9 15 17 9Q17 2 25 4Q32 -2 38 4Q49 2 48 17L43 21 40 14H23L21 21Z','M18 26Q12 4 32 5L50 3 44 11 47 22 40 15 23 13Z','M17 25L18 13Q32 6 46 13L47 25 43 16H21Z'][look]}" fill="${hair}"/>
+        <path d="M24 21H28M36 21H40M28 30H36" stroke="#281e28" stroke-width="2.5"/>
+        ${look===1||look===3?'<path d="M19 23Q32 42 45 23L43 34 37 38H27L21 34Z" fill="#231c23"/>':""}
+        ${look===2?'<path d="M21 19H30V25H21ZM34 19H43V25H34ZM30 21H34" stroke="#28364a" fill="none" stroke-width="1.5"/>':""}</svg>`;
+    }
+    function managerPicker(){
+      return card(`<div class=staffSetup><div id=staffPreview></div><div><label>Comando técnico
+        <select id=coachMode><option value="real">Técnicos reais</option><option value="custom">Criar técnico</option></select></label>
+        <div id=customStaff hidden><label>Nome<input id=coach maxlength=28 placeholder="Técnico Aurora"></label>
+        <label>Perfil<select id=coachLook><option>Clássico</option><option>Barba</option><option>Óculos</option><option>Barba curta</option></select></label>
+        <label>Roupa<select id=coachKit><option>Camisa branca</option><option>Terno azul</option><option>Terno cinza</option><option>Terno preto</option><option>Moletom verde</option><option>Moletom vinho</option></select></label></div>
+        <small id=realInfo>Referência de 25/12/2026, incluindo anúncios para 2027. Clubes sem nome confirmado ficam sinalizados. Avatares ilustrativos.</small>
+        </div></div>`);
+    }
+    function readManager(){
+      return $("coachMode").value==="real"?{real:true}:{real:false,name:$("coach").value.trim(),kit:$("coachKit").selectedIndex,look:$("coachLook").selectedIndex};
+    }
+    function previewManager(){
+      const m=readManager();
+      $("customStaff").hidden=m.real;
+      $("realInfo").hidden=!m.real;
+      $("staffPreview").innerHTML=managerArt(m.real?{kit:1}:m);
+    }
+    function managerInfo(m){
+      return '<div class=staffInfo>'+managerArt(m)+'<div>'+sm("Técnico")+'<b>'+esc(m.name)+'</b></div></div>';
+    }
+    function benchNames(ids){
+      return ids.map(i=>esc(C(i).initials+" · "+managerFor(i).name)).join("　×　");
+    }
+
     function create(id, seed, coach, names) {
       if (expanded(P) && division(C(id)) == null) throw Error("Escolha um clube de liga");
       let c = C(id),
@@ -4476,7 +4778,8 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         packHash: hash(JSON.stringify(P)),
         seed,
         id,
-        coach,
+        coach:managerFor(id,coach||{real:true}).name,
+        manager:managerFor(id,coach||{real:true}),
         year: 1,
         formation: 0,
         mind: 1,
@@ -4495,6 +4798,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         debt,
         spent: 0,
         ledger: [],
+        leaders:{},
         news: [],
         history: [],
         rep: c.reputation,
@@ -4514,6 +4818,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         }
       }
       season();
+      S.news.unshift(c.name+" inicia a temporada com "+S.coach+" no comando.");
     }
     // Calendário
     function round(ids, l, days, key = l) {
@@ -4759,6 +5064,125 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         ? avg(team().map((p, i) => eff(p, i) + (p.fit - 90) / 15 + (p.moral - 65) / 20))
         : C(id).strength * 0.83 + avg(stars(id).map(ov)) * 0.17;
     }
+    // As somas pertencem ao clube na data do jogo, inclusive após transferências.
+    function registerEvent(l,club,p,stat){
+      if(!p)return;
+      const section=(S.leaders[l]??={}), teamRows=(section[club]??={});
+      (teamRows[p.id]??=[0,0,0,0])[stat]++;
+      if(p.ref==null) (S.extraCards??={})[p.id]={id:p.id,name:p.name,a:p.a.slice(),fit:p.fit,pos:p.pos,kind:p.kind,age:p.age,cap:p.cap,know:p.know};
+    }
+    function countMatch(g,score,goals,used,events){
+      if(g.live){
+        for(const [club,p,key] of events)registerEvent(g.l,club,p,key);
+        return;
+      }
+      // Sorteio independente: a distribuição dos lances não muda o placar nem o calendário.
+      const r=rnd("eventos"+g.l+"."+g.d+"."+g.ids);
+      for(const [i,id] of g.ids.entries()){
+        const mine=id===S.id, squad=mine?used:opponentXI(C(id),true);
+        const field=squad.filter(p=>p.pos!=="G");
+        const pick=list=>list[Math.floor(r()*list.length)];
+        const known=goals?.filter(e=>e[0]===i);
+        for(let n=0;n<score[i];n++){
+          const e=known?.[n];
+          let scorer=e&&squad.find(p=>p.id===e[2]||p.name===e[1]);
+          if(!scorer){
+            let chances=field.map(p=>({A:6,M:3,D:1}[p.pos]||1)*ov(p)**2);
+            let point=r()*sum(chances);
+            scorer=field.find((p,j)=>(point-=chances[j])<0)||field.at(-1);
+          }
+          registerEvent(g.l,id,scorer,0);
+          const helper=mine?squad.find(p=>p.id===e?.[3]):r()<.68?pick(field.filter(p=>p!==scorer)):null;
+          if(helper&&helper!==scorer) registerEvent(g.l,id,helper,1);
+        }
+        const sent=mine?field.find(p=>p.red):g.cards[i]>=2&&r()<.075?pick(field):null;
+        if(sent)registerEvent(g.l,id,sent,3);
+        for(let n=0;n<g.cards[i];n++)registerEvent(g.l,id,sent||field.splice(Math.floor(r()*field.length),1)[0],2);
+      }
+    }
+    function migrateStats(){
+      if(!S.manager){
+        S.manager=managerFor(S.id,S.coach?{name:S.coach,kit:0,look:0,real:false}:{real:true});
+        S.coach=S.manager.name;
+      }
+      if(S.leaders)return;
+      S.leaders={};
+      if(!S.games.some(g=>g.score))return;
+      S.partialYear=S.year;
+      const named=new Map();
+      for(let p of S.players)named.set(p.name,named.has(p.name)?null:p);
+      for(let g of S.games)for(let [i,n] of g.goals||[])registerEvent(g.l,g.ids[i],named.get(n),0);
+    }
+    // Histórico compacto por competição. Os atletas gerados mantêm o próprio ID.
+    function archiveRanks(){
+      const archive={};
+      for(let [l,teams] of Object.entries(S.leaders)){
+        let data="",extra=[];
+        const writeInt=v=>{while(v>=128){data+=String.fromCharCode(128+(v%128));v=Math.floor(v/128)}data+=String.fromCharCode(v)};
+        for(let [id,players] of Object.entries(teams)){
+          writeInt(+id);writeInt(Object.keys(players).length);
+          for(let [key,[a,b,c,d]] of Object.entries(players)){
+            writeInt(/^pro\d+$/.test(key)?2*Number(key.slice(3)):2*extra.push(key)-1);
+            if(a<8&&b<4&&c<4&&d===0)writeInt(a+8*b+32*c);
+            else {writeInt(128);[a,b,c,d].forEach(writeInt)}
+          }
+        }
+        archive[l]=[btoa(data),extra];
+      }
+      (S.pastLeaders??={})[S.year]=archive;
+      S.leaders={};
+    }
+    function rankings(l,year){
+      if(year===S.year)return S.leaders[l]||{};
+      const [encoded,extra]=S.pastLeaders?.[year]?.[l]||["",[]], data=atob(encoded),teams={};
+      let at=0;
+      function readInt(){
+        let v=0,m=1,b;
+        do{b=data.charCodeAt(at++);v+=m*(b&127);m*=128}while(b>=128);
+        return v;
+      }
+      while(at<data.length){
+        const players=teams[readInt()]={},len=readInt();
+        for(let n=0;n<len;n++){
+          const key=readInt(),v=readInt();
+          players[key%2?extra[(key-1)/2]:"pro"+key/2]=v<128?[v&7,(v>>3)&3,v>>5,0]:range(4).map(()=>readInt());
+        }
+      }
+      return teams;
+    }
+    function leagueBar(l,list,go){
+      const at=list.indexOf(+l), jump=delta=>go(list[(at+delta+list.length)%list.length]);
+      return '<div class=leagueBar>'+btn('<span aria-label="Competição anterior">‹</span>',()=>jump(-1),"leaguePrev")+
+        select(list.map(i=>P.competitions[i].name),at,i=>go(list[i]))+btn('<span aria-label="Próxima competição">›</span>',()=>jump(1),"leagueNext")+"</div>";
+    }
+    const leagueKeys=()=>range(P.competitions.length).filter(i=>["league","state"].includes(P.competitions[i].kind)),
+      worldKeys=()=>range(P.competitions.length).slice(8);
+    function playerStats(l,kind=0,year=S.year,offset=0,international=!leagueKeys().includes(l)){
+      F=[];
+      const go=k=>playerStats(k,kind,year,0,international), back=()=>international?world(l):tables(l),
+        redraw=()=>playerStats(l,kind,year,offset,international),
+        years=[S.year,...Object.keys(S.pastLeaders||{}).map(Number).sort((a,b)=>b-a)],
+        labels=["Gols","Assistências","Amarelos","Vermelhos"], rows=[],
+        byId=new Map(S.players.map(p=>[p.id,p]));
+      for(let [id,team] of Object.entries(rankings(l,year)))for(let [key,v] of Object.entries(team)){
+        if(!v[kind])continue;
+        const p=byId.get(key)||S.extraCards?.[key]||(key.startsWith("pro")?professional(P,+key.slice(3)):null);
+        if(p)rows.push({id:+id,p,n:v[kind]});
+      }
+      rows.sort((a,b)=>b.n-a.n||a.p.name.localeCompare(b.p.name,"pt-BR"));
+      function detail({id,p,n}){
+        page("Estatísticas",deckDefs(C(id))+card(portraitPanel(p)+sm(N(id)+" · "+L(l)+" · Temporada "+year)+
+          "<b>"+labels[kind]+" · "+n+"</b>"+(year!==S.year?sm("A carta mostra os atributos atuais. Os números e o clube são da temporada selecionada."):"")),redraw);
+      }
+      page("Estatísticas",leagueBar(l,international?worldKeys():leagueKeys(),go)+
+        row(btn("Competição",back),select(years.map(y=>"Temporada "+y),years.indexOf(year),i=>playerStats(l,kind,years[i],0,international)))+
+        '<div class=rankTabs>'+join(labels.map((t,i)=>btn(i?t:"Artilharia",()=>playerStats(l,i,year,0,international),i===kind?"mint":"")))+"</div>"+
+        (S.partialYear===year?sm("Histórico parcial. Jogos antigos sem identificação dos atletas não entram na contagem."):"")+
+        card('<div class="rankLine rankTitle"><span>#</span><b>Jogador</b><b>Clube</b><b>'+labels[kind]+"</b></div>"+
+          (join(rows.slice(offset,offset+30).map((r,i)=>btn("<span>"+(offset+i+1)+"</span><b>"+(r.id===S.id?"★ ":"")+esc(r.p.name)+"</b><span>"+N(r.id)+"</span><strong>"+r.n+"</strong>",()=>detail(r),"rankLine"+(r.id===S.id?" myRank":""))))||sm("Nenhum registro nesta categoria.")))+
+        row(offset?btn("‹ Anteriores",()=>playerStats(l,kind,year,offset-30,international)):"",offset+30<rows.length?btn("Próximos ›",()=>playerStats(l,kind,year,offset+30,international)):""),back);
+    }
+
     function simulate(g) {
       let r = rnd(JSON.stringify(g.ids) + g.l + "d" + g.d),
         diff = power(g.ids[0]) + 3 - power(g.ids[1]),
@@ -4801,10 +5225,14 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           range(x).forEach(() => {
             let pick = r() * sum(weights);
             let scorer = a.find((p, j) => (pick -= weights[j]) < 0) || a.at(-1);
-            goals.push([i, scorer.name]);
+            goals.push([i, scorer.name,scorer.id]);
             if (id === S.id && r() < 0.68) {
               let helpers = a.filter((p) => p !== scorer && p.pos !== "G");
-              if (helpers.length) helpers[Math.floor(r() * helpers.length)].assists++;
+              if(helpers.length){
+                const helper=helpers[Math.floor(r()*helpers.length)];
+                helper.assists++;
+                goals.at(-1).push(helper.id);
+              }
             }
           });
           let passes = 30 + Math.floor(r() * 40);
@@ -4812,7 +5240,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         });
       finish(g, score, goals, stats, used);
     }
-    function finish(g, score, goals, stats, used = team()) {
+    function finish(g, score, goals, stats, used = team(), events=[]) {
       let mine = g.ids.indexOf(S.id),
         r = rnd(g.d + "pen" + g.l + g.ids);
       if (
@@ -4829,6 +5257,8 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           g.cards[mine] = 2;
         }
       }
+      if (!g.cards) g.cards = [0, 1].map(() => Math.floor(r() * 3));
+      countMatch(g,score,goals,used,events);
       if (mine >= 0)
         develop(
           used,
@@ -4837,7 +5267,6 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           g,
         );
       Object.assign(g, { score, goals, stats });
-      if (!g.cards) g.cards = [0, 1].map(() => Math.floor(r() * 3));
       if (g.table === null) {
         let w =
           score[0] === score[1]
@@ -4878,10 +5307,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       let [a, b] = g.stats;
       page(
         "Fim de jogo",
-        card(
+        (S.lastTraining?.includes(" +1") ?card("<b>Evolução no treino</b>"+sm(esc(S.lastTraining))):"")+card(
           L(g.l) +
             " • " +
-            g.phase +
+            g.phase +sm(benchNames(g.ids))+
             "<h2>" +
             badge(C(g.ids[0])) +
             " " +
@@ -5284,7 +5713,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
     }
 
     function page(title, body, back = S ? hub : home) {
-      $("app").className = "";
+      $("app").className = S || title==="Nova carreira" || title==="Escolha seu clube" || title==="Confirmar clube" ? "career" : "";
       $("app").innerHTML =
         "<header>" +
         btn("‹ Voltar", back) +
@@ -6545,7 +6974,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       page(
         newGame ? "Nova carreira" : "Configurações",
         (newGame
-          ? '<label>Nome do treinador (opcional) <input id=coach aria-label="Nome do treinador" maxlength=28></label>'
+          ? managerPicker()
           : "") +
           '<div class="viewTabs" role="tablist"><button role="tab" aria-selected="true" aria-controls="rulesTab">Partida</button><button role="tab" aria-selected="false" aria-controls="screenTab">Tela e controles</button><button role="tab" aria-selected="false" aria-controls="marketTab">Transferências</button></div><div role="tabpanel" id="rulesTab">' +
           join(
@@ -6581,13 +7010,17 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           row(
             btn(
               newGame ? "Escolher clube" : "Concluir",
-              () => (newGame ? choose($("coach").value) : back()),
+              () => (newGame ? choose(readManager()) : back()),
               "gold",
             ),
           ),
         back,
       );
       setupTabs();
+      if(newGame){
+        for(let id of ["coachMode","coachLook","coachKit"])$(id).onchange=previewManager;
+        previewManager();
+      }
     }
     function confirmClub(c, coach, l, t) {
       F = [];
@@ -6627,7 +7060,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         : "";
       page(
         "Confirmar clube",
-        card(t) +
+        card(t) + managerInfo(managerFor(c.id,coach)) +
           pick +
           btn(
             "Começar carreira",
@@ -6709,7 +7142,8 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                             .map((x) => esc(x.label))
                             .join(" · "),
                     ) +
-                    btn("Ver elenco completo", () => squadBook(c.id, () => choose(coach, l))) +
+                    sm("Técnico · "+esc(managerFor(c.id,coach).name))+
+                    btn("Ver elenco completo", () => squadBook(c.id, () => choose(coach, l),"",coach)) +
                     btn("Selecionar", () => confirmClub(c, coach, l, t), "mint"),
                 );
               }),
@@ -6757,6 +7191,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         return alert("Use Melhor time no elenco. É preciso um goleiro e dez jogadores de linha.");
       f();
     }
+    const dashboardSection=new WeakMap();
     function hub() {
       F = [];
       save();
@@ -6799,18 +7234,21 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       let notices = main().filter((p) => p.years === 1).length + " contratos no último ano";
       $("app").className = "dashboard";
       $("app").innerHTML =
-        `<div class=clubbar>${btn(icon(0).replace(paths[0], "M15 5L8 12L15 19"), home, "backhome")}${badge(me())}<div class=clubName><b>${N(id)}</b>${sm((S.coach ? esc(S.coach) + " · " : "") + "Temporada " + S.year)}</div>${btn(icon(2), () => settings(hub), "gear")}</div>
+        `<div class=clubbar>${btn(icon(0).replace(paths[0], "M15 5L8 12L15 19"), home, "backhome")}${badge(me())}${managerArt(managerFor(id))}<div class=clubName><b>${N(id)}</b>${sm((S.coach ? esc(S.coach) + " · " : "") + "Temporada " + S.year)}</div>${btn(icon(2), () => settings(hub), "gear")}</div>
         <div class=statstrip><span>${pos()}º · ${L(league())}</span><b>Caixa ${M(S.cash)}</b></div>
-        <div class=panelGrid>${fixture}
+        <nav class=hubNav><button aria-label="Seção anterior">‹</button><strong aria-live="polite">Partida</strong><button aria-label="Próxima seção">›</button></nav>
+        <div class=panelGrid><section class=hubGroup>${fixture}
         ${item("Meu elenco", 5, roster, `<div class=squadTile><div><strong>${shapes[S.formation]}</strong>${sm(main().length + " profissionais")}${sm("Condição " + (Math.round(avg(team().map((p) => p.fit))) || 0) + "%")}</div>${field}</div>`, "overview")}
         ${item("Calendário", 10, calendar, dates || sm("Ver resultados da temporada"), "agenda")}
+        </section><section class=hubGroup>
         ${item("Mercado", 7, market, `<strong>${M(S.budget)}</strong>${sm("Verba para transferências")}${sm(notices)}`, "trades")}
         ${item("Base Aurora", 6, academy, `<strong>${base().length}/8</strong>${sm("Jovens na base")}${sm(base().filter((p) => p.age >= 18).length + " em transição")}`, "youth")}
         ${item("Finanças", 8, finance, `<strong>${M(S.limit - wage())}</strong>${sm("Livre na folha")}${sm(statusText())}`, "fin")}
         ${item("Treinos", 14, () => training(), sm(programs[S.plan].title + " · " + S.staff.length + "/2 auxiliares"), "trainTile")}
-        ${item("Médico", 0, medical, sm(main().filter((p) => p.hurt).length + " afastados"))}${item("Tabelas", 11, () => tables())}${item("Mundo", 9, () => world())}${item("Troféus", 13, trophies, "", "wins")}
+        ${item("Treino específico",14,()=>workouts(),sm([...main(),...base()].filter(p=>p.drill!=null).length+" atletas em treino"))}
+        ${item("Médico", 0, medical, sm(main().filter((p) => p.hurt).length + " afastados"))}</section><section class=hubGroup>${item("Tabelas", 11, () => tables())}${item("Mundo", 9, () => world())}${item("Troféus", 13, trophies, "", "wins")}
         ${item("Clubes", 9, () => directory(), "", "allclubs")}${item("Notícias", 12, news, sm(esc(S.news[0] || "") || "A diretoria espera uma boa estreia."), "alerts")}
-        </div>${row(
+        </section></div>${row(
           btn("Início", home),
           btn("Configurações", () => settings(hub)),
           btn("Salvar", () => {
@@ -6818,6 +7256,26 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           }),
         )}`;
       document.querySelector(".backhome").setAttribute("aria-label", "Início");
+      const rail=document.querySelector(".panelGrid"), nav=document.querySelector(".hubNav"),
+        groups=[...rail.children], labels=["Partida e elenco","Gestão do clube","Competições e notícias"];
+      function showSection(i){
+        const group=groups[(i+groups.length)%groups.length];
+        rail.scrollTo({left:group.offsetLeft-groups[0].offsetLeft,behavior:opt.reduce?"instant":"smooth"});
+      }
+      const currentSection=()=>Math.round(rail.scrollLeft/(groups[1].offsetLeft-groups[0].offsetLeft||1));
+      nav.firstElementChild.onclick=()=>showSection(currentSection()-1);
+      nav.lastElementChild.onclick=()=>showSection(currentSection()+1);
+      const career=S;
+      rail.onscroll=()=>{
+        if(!nav.offsetWidth)return;
+        const i=clamp(currentSection(),0,2);
+        nav.querySelector("strong").textContent=labels[i];
+        dashboardSection.set(career,i);
+      };
+      if(nav.offsetWidth){
+        rail.scrollLeft=groups[dashboardSection.get(career)||0].offsetLeft-groups[0].offsetLeft;
+        rail.onscroll();
+      }
       document.querySelector(".gear").setAttribute("aria-label", "Configurações");
       scrollTo(0, 0);
     }
@@ -6899,14 +7357,12 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           "</table>",
       );
     }
+
     function tables(k = league()) {
+      F=[];
       page(
         "Tabelas",
-        select(
-          P.competitions.filter((l) => l.kind === "league" || l.kind === "state").map((l) => l.name),
-          k >= 15 ? k - 6 : k,
-          (i) => tables(i > 8 ? i + 6 : i),
-        ) +
+        leagueBar(k,leagueKeys(),tables)+row(btn("Estatísticas dos jogadores",()=>playerStats(k),"mint"),btn("Copas",()=>world()))+
           standings(k) +
           moreTables(k) +
           sm(
@@ -6962,11 +7418,14 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       ({ G: "GOL", Z: "ZAG", L: "LAT", V: "VOL", M: "MEI", A: "ATA", P: "PON", D: "DEF" })[p.kind] ||
       { G: "GOL", D: "DEF", M: "MEI", A: "ATA" }[p.pos];
     const deckRoles = { G: "GOL", D: "DEF", M: "MEI", A: "ATA" };
-    function deckDefs() {
-      const k = me().kit;
+    function deckDefs(club=me()) {
+      const multi=Array.isArray(club), clubs=multi?club:[club];
       const shirt = "M16 87 20 74Q21 70 29 67L47 60H64L88 68Q94 71 96 77L100 87Z";
       const mask = "M56 2L95 8 109 18V102L102 117 56 132 10 117 3 102V18L17 8Z";
-      const stripe =
+      function uniform(team,i) {
+        const k=team?.kit || {primary:"#8fa9c0",secondary:"#dbeaff",detail:"#314967",pattern:"solid"};
+        const suffix=multi?"-"+i:"";
+        const stripe =
         {
           horizontalHoops: "M12 72H100V78H12Z",
           verticalStripes: "M29 65H40V88H29ZM50 66H62V88H50ZM72 65H83V88H72Z",
@@ -6977,13 +7436,16 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           halfAndHalf: "M56 60H104V90H56Z",
           solid: "M15 84H96V88H15Z",
         }[k.pattern] || "";
+        return `       <g id="dcStrip${suffix}"><path fill="${k.primary}" d="${shirt}"/><g clip-path="url(#dcJersey)"><path fill="${k.secondary}" d="${stripe}"/><path stroke="${k.detail}" stroke-width="2.4" d="M15 73 43 62M70 62 99 74"/></g></g>
+       <g id="dcBadge${suffix}">${team ? badge(team).replace("class=crest", 'x="13" y="49" width="19" height="21"') : ''}</g>
+`;
+      }
       return `<svg class=deckVectors width="0" height="0" aria-hidden="true"><defs>
        <clipPath id="dcJersey"><path d="${shirt}"/></clipPath>
        <clipPath id="dcCut"><path d="${mask}"/></clipPath>
        <clipPath id="dcBust"><path d="M4 5H106V84H4Z"/></clipPath>
-       <g id="dcStrip"><path fill="${k.primary}" d="${shirt}"/><g clip-path="url(#dcJersey)"><path fill="${k.secondary}" d="${stripe}"/><path stroke="${k.detail}" stroke-width="2.4" d="M15 73 43 62M70 62 99 74"/></g></g>
+       ${join(clubs.map(uniform))}
        <g id="dcKeeper"><path fill="#ff9942" d="${shirt}"/><path fill="#4d2548" d="M19 78 21 72 42 64 39 71ZM95 78 91 71 70 64 74 71Z"/></g>
-       <g id="dcBadge">${badge(me()).replace("class=crest", 'x="13" y="49" width="19" height="21"')}</g>
        ${deckPalette
          .map(
            ([type, top, mid, low]) => `<linearGradient id="dc${type}" x1="0" y1="0" x2=".85" y2="1">
@@ -7001,7 +7463,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
          .join("")}
       </defs></svg>`;
     }
-    function deckPortrait(p) {
+    function deckPortrait(p, suffix = "") {
       const n = hash(p.id),
         skin = ["#9c5131", "#ec9d66", "#ffbf88", "#81412e", "#cf7750"][n % 5],
         hair = ["#281a27", "#151931", "#75442c", "#efb963", "#38272d"][n % 5],
@@ -7020,7 +7482,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       return `<g clip-path="url(#dcBust)"><g transform="translate(10 -2)">
       <path d="M46 48H65V61L75 66 56 81 37 66 46 61Z" fill="${skin}"/>
       <path d="M46 49H65V58L50 68 46 63Z" fill="#321523" opacity=".45"/>
-      <use href="#${p.pos === "G" ? "dcKeeper" : "dcStrip"}"/>
+      <use href="#${p.pos === "G" ? "dcKeeper" : "dcStrip"+suffix}"/>
       <path d="M18 86 24 72 35 70 29 78 41 74 37 86ZM93 74 77 68 80 83 65 77 59 86H98Z" fill="#08132e" opacity=".33"/>
       <path d="M41 62 56 73 70 62" fill="none" stroke="#14203c" stroke-width="5"/><path d="M41 62 56 73 70 62" fill="none" stroke="white" stroke-width="1.8"/>
       <path d="M70 74H77V80L73.5 82 70 80Z" fill="white" stroke="#132c48" stroke-width=".9"/>
@@ -7043,10 +7505,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         <rect x="10" y="10" width="420" height="490" rx="3"/><path d="M10 255H430"/><circle cx="220" cy="255" r="58"/><circle cx="220" cy="255" r="3" fill="currentColor"/>
         ${[0, 1].map((x) => `<g transform="${x ? "rotate(180 220 255)" : ""}"><path d="M95 10V94H345V10M159 10V43H281V10M182 94Q220 134 258 94M10 25Q25 25 25 10M415 10Q415 25 430 25"/><circle cx="220" cy="72" r="2"/></g>`).join("")}
       </svg>`;
-    function deckFace(p, slot = -1, live = null) {
+    function deckFace(p, slot = -1, live = null, suffix = "") {
       const [tier, , , , ink] = deckPalette[deckTier(p)],
         mismatch = slot >= 0 && role(slot) !== p.pos;
-      const label = p.name.replace(/\s*\(\d{4}\)$/, "").trim(),
+      const label = p.name.replace(/\s*\(\d{4}\)$/, "").replace(/\s*• Base .+$/, "").trim(),
         words = label.split(" ");
       const short = label.length <= 12 ? label : words.length > 1 ? words[0][0] + ". " + words.at(-1) : label;
       const title = short.length > 14 ? short.slice(0, 13) + "…" : short;
@@ -7054,10 +7516,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       const trouble = p.hurt ? "DM · " + p.hurt + "d" : !eligible(p) ? "Suspenso" : "";
       return `<svg class="deckFace" viewBox="0 0 112 134" aria-hidden="true" fill="${ink}" font-family="Arial,sans-serif" text-anchor="middle" font-weight="900">
         <use href="#dcFrame${tier}"/>
-        <g transform="translate(9 0) scale(.865 .845)">${deckPortrait(p)}</g>
+        <g transform="translate(9 0) scale(.865 .845)">${deckPortrait(p,suffix)}</g>
         <text x="23" y="32" font-size="27" letter-spacing="-1">${ov(p)}</text>
         <text x="23" y="46" font-size="13">${deckPos(p)}</text>
-        <use href="#dcBadge"/>
+        <use href="#dcBadge${suffix}"/>
         ${slot < 0 ? "" : `<rect x="83" y="15" width="22" height="18" rx="6" fill="${mismatch ? "#ac301c" : "#0b203c"}"/><text x="94" y="28.5" font-size="14" fill="white">${mismatch ? "!" : (live?.number ?? numbers[slot])}</text>`}
         <text x="56" y="84" font-size="${title.length > 12 ? 13 : 15}" ${title.length > 10 ? 'textLength="91" lengthAdjust="spacingAndGlyphs"' : ""}>${esc(title)}</text>
         <g class="dcPotential">
@@ -7660,13 +8122,13 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         touch: n(
           level * 0.45 +
             pass * 0.35 +
-            v * 0.2 +
+            v * 0.2 + (p.practiceBonus?.[2]||0) +
             (["P", "M"].includes(kind) ? 6 : kind === "Z" ? -8 : 0) +
             noise,
         ),
         body: n(level * 0.55 + stam * 0.45 + (["Z", "A", "V"].includes(kind) ? 8 : -6) - noise),
-        sense: n(level * 0.58 + pass * 0.24 + def * 0.18 + Math.min(6, p.age - 23)),
-        reflex: n(keeper ? def + noise : 26),
+        sense: n((p.practiceBonus?.[1]||0)+(p.practiceBonus?.[3]||0)+level * 0.58 + pass * 0.24 + def * 0.18 + Math.min(6, p.age - 23)),
+        reflex: n(keeper ? def + noise + (p.practiceBonus?.[5]||0) : 26),
         rush: n(keeper ? level + (stam - 70) * 0.24 - noise : 31),
         throwing: n(keeper ? pass + 5 + noise : pass),
       };
@@ -7739,6 +8201,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             [64, 71],
           ].some((a) => ids.every((id) => a.includes(id))));
       const stadium = arenaArt(C(g ? g.ids[0] : 0), intense);
+      if(g){
+        stadium.staff=new Image();
+        stadium.staff.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(managerArt(managerFor(S.id)));
+      }
       if (
         dist(...kits.map((k) => k.primary)) < 105 ||
         (dist(kits[0].primary, kits[1].secondary) < 65 && dist(kits[0].secondary, kits[1].primary) < 65)
@@ -7764,6 +8230,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         cam = 20,
         elapsed = 0,
         score = [0, 0],
+        liveEvents = [],
         goals = [],
         stats = [
           [0, 0, 0, 0],
@@ -7856,7 +8323,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         if (owner && owner.t !== p.t) owner.recovery = 0.46;
         if (target && last.t === p.t && last !== p) {
           stats[p.t][2]++;
-          passer = last;
+          passer = {p:last.p,t:last.t};
         } else if (last?.t !== p.t) passer = null;
         owner = last = p;
         target = null;
@@ -8043,13 +8510,13 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         for (let q of side(0)) exitMinutes[q.p.id] = minute() - q.started;
         g.minutes = exitMinutes;
         g.changes = changes;
-        g.cards = [0, 1].map((t) => sum(side(rev ? 1 - t : t).map((p) => p.yellow)));
+        g.cards = g.ids.map(id=>liveEvents.filter(([club,p,key])=>club===id&&key===2).length);
         finish(
           g,
           rev ? score.reverse() : score,
           goals.map(([i, n]) => [rev ? 1 - i : i, n]),
           rev ? stats.reverse() : stats,
-          used,
+          used,liveEvents,
         );
         result(g);
       }
@@ -8247,7 +8714,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           div.innerHTML =
             `<div class=pauseHead><b>${interval ? "Intervalo" : "Pausa"} • ${minute()}′ • ${score.join(" × ")}</b>${btn("Continuar", resume, "mint")}</div>` +
             (g
-              ? `<div class=coachbox><div class=manager>${select(shapes, S.formation, (i) => {
+              ? `<div class=coachbox>${sm(benchNames(ids))}<div class=manager>${select(shapes, S.formation, (i) => {
                   S.formation = i;
                   draw();
                 })}${select(["Defensiva", "Equilibrada", "Ofensiva"], S.mind, (i) => {
@@ -8511,6 +8978,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           if (distance(owner, active) < 2.15 + active.s.def * 0.007 + (contest(active, owner) - 1) * 0.88)
             take(active);
           else {
+              liveEvents.push([ids[0],active.p,2]);
             active.yellow++;
             const pen = inPenaltyArea(owner);
             state = pen ? "penalty" : "foul";
@@ -8518,6 +8986,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             message = pen ? "Pênalti • escolha um lado para defender" : "Falta • amarelo";
             wait = pen ? 2.4 : 0.72;
             if (active.yellow >= 2 && side(0).length > 7) {
+              liveEvents.push([ids[0],active.p,3]);
               active.p.red = true;
               exitMinutes[active.p.id] = minute() - active.started;
               players.splice(players.indexOf(active), 1);
@@ -8757,6 +9226,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             stats[t][1]++;
             if (info.goal) {
               score[t]++;
+              liveEvents.push([ids[t],info.shooter,0]);
               goals.push([t, info.shooter.name]);
               lastGoal = t;
               last = side(t).find((x) => x.p === info.shooter) || owner;
@@ -9062,6 +9532,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             rand() < dt * 0.24
           ) {
             foulTimer = 12;
+              liveEvents.push([ids[1],q.p,2]);
             q.yellow++;
             const pen = inPenaltyArea(owner);
             state = pen ? "penalty" : "foul";
@@ -9069,6 +9540,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             dive = 0;
             message = pen ? "Pênalti • mire à esquerda ou direita" : "Falta a favor • amarelo";
             if (q.yellow >= 2 && side(1).length > 7) {
+              liveEvents.push([ids[1],q.p,3]);
               players.splice(players.indexOf(q), 1);
               message += " • vermelho";
             }
@@ -9165,13 +9637,20 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             goalScene(t, scorer);
             goals.push([t, ownGoal ? last.p.name + " (contra)" : scorer.p.name]);
             if (ownGoal) message = "Gol contra • " + last.p.name;
-            if (!ownGoal && passer && passer !== last && passer.t === t && !t) passer.p.assists++;
+            if (!ownGoal) {
+              liveEvents.push([ids[t],scorer.p,0]);
+              if(passer && passer.p!==last.p && passer.t===t){
+                liveEvents.push([ids[t],passer.p,1]);
+                if(!t)passer.p.assists++;
+              }
+            }
 
             tone(640);
             return;
           }
           let corner = endline && last.t !== t,
             s = 1 - last.t;
+          passer=null;target=null;
           message = endline ? (corner ? "Escanteio" : "Tiro de meta") : "Lateral";
           state = "ballOut";
           wait = 0.24;
@@ -9634,6 +10113,11 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         c.restore();
       }
 
+      if(art?.staff?.naturalWidth) {
+        rect(-7,HALF+5,6.6,13,"#17324c");
+        rect(-.65,HALF+5,.18,13,"#bcdedf");
+        c.drawImage(art.staff,-6.9,HALF+7,6,9);
+      }
       for (let p of [...players].sort((a, b) => a.y - b.y)) {
         c.save();
         c.translate(p.x, p.y);
@@ -10594,30 +11078,64 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         sm(esc(f.detail))
       );
     }
+    // Uma única coleção de molduras por página, com uniforme e escudo por clube.
+    const marketClub = p => p.type === "free" ? null : C(p.club);
+    const marketRules = () => `<details class="marketRules"><summary>Transferências · ${tradeTitle()}</summary>${tradeHint()}</details>`;
+    function marketGallery(list, back, search = false, themes = null) {
+      const clubs = themes || [...new Set(list.map(marketClub))];
+      if (!list.length) return card("Nenhum atleta encontrado. Tente outros filtros.");
+      return (themes ? "" : deckDefs(clubs)) + '<div class="marketGallery">' + join(list.map(p => {
+        const club = marketClub(p), price = openingBid(p), skillsList = panelAttributes(p);
+        const clubLine = club ? N(p.club) : "Livre";
+        const action = search ? "Ficha e viabilidade" : club ? "Negociar " + M(price) : "Negociar contrato";
+        const open = () => {
+          const y = scrollY;
+          targets(p, () => {
+            back();
+            scrollTo(0, y);
+            document.querySelectorAll(".marketPlayer")[list.indexOf(p)]?.focus({preventScroll:true});
+          });
+        };
+        return btn(`<span class="marketBio">
+            <span class="marketArt">${deckFace(p,-1,null,"-"+clubs.indexOf(club))}</span>
+            <span class="marketInfo">
+              <strong>${esc(p.name)}</strong>
+              <span class="marketClub">${clubLine} · ${p.age} anos</span>
+              <span class="marketRole">${deckPos(p)} · Força ${ov(p)} · POT ${potentialLabel(p)}</span>
+              <span class="marketSkills">${join(skillsList.map(([t,v])=>`<span>${t} <b>${v}</b></span>`))}</span>
+            </span>
+          </span>
+          <span class="marketTerms">
+            <span>Salário anual <b>${M(p.wage)}</b></span>
+            <span>Interesse <b>${desire(p)}%</b></span>
+            <span>${club ? "Contrato" : "Vínculo"} <b>${club ? p.years+(p.years===1?" ano":" anos") : "Livre"}</b></span>
+          </span>
+          ${search ? `<span class="marketNotes">${tradeTitle(tradeLevel(p))} · ${club ? "Compra "+M(price)+" · Empréstimo "+M(tradePrice(p,true)) : "Sem taxa de transferência"}</span>` :
+            `<span class="marketNotes">Moral ${p.moral} · ${esc(p.nation)}${p.story ? " · "+esc(p.story) : ""}</span>`}
+          <span class="marketAction"><span>${action}</span><span aria-hidden="true">›</span></span>`,open,"marketPlayer");
+      })) + "</div>";
+    }
     function targets(p, back = market) {
+      F=[];
       let buy = forecast(p, false),
         loan = forecast(p, true);
       page(
         p.name,
-        card(
-          "<h2>" +
-            p.pos +
-            " • " +
-            ov(p) +
-            "</h2>" +
-            sm(p.type === "free" ? "Livre" : N(p.club)) +
+        '<div class=marketDetail>'+card(
+          deckDefs(marketClub(p))+portraitPanel(p)+
+            sm((p.type==="free" ? "Livre" : N(p.club))+" · Valor "+M(value(p))+" · Salário "+M(p.wage))+
             summary(p) +
             skillText(p) +
             sm(esc(p.story || "")) +
             sm(attrs.map((a, i) => a + " " + p.a[i]).join(" · ")),
         ) +
-          card(projection(buy, "Compra") + btn("Propor compra", () => deal(p), "mint")) +
+          "<div>"+card(projection(buy, "Compra") + btn("Propor compra", () => deal(p), "mint")) +
           (p.type === "free"
             ? ""
             : card(
                 projection(loan, "Empréstimo") +
                   btn("Negociar empréstimo", () => deal(p, 2, tradePrice(p, true), true, p.wage * 0.5, 1)),
-              )),
+              ))+"</div></div>",
         back,
       );
     }
@@ -10654,10 +11172,11 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         "</select></label>";
       page(
         "Pesquisar atletas",
-        tradeHint() +
-          "<div class=scout>" +
+        marketRules() +
+          "<div class='scout marketSearch'>" +
           input("needle", "Nome, apelido, clube, país ou cidade", "search") +
           pick("posi", "Posição", ["Todas", "Goleiro", "Defesa", "Meio", "Ataque"]) +
+          '<button id=toggleSearch aria-controls="extraSearch">Mais filtros</button><div id=extraSearch class=advancedSearch hidden>'+
           pick("divis", "Liga", ["Todas", ...P.competitions.slice(0, 8).map((x) => x.name), "Complementares"]) +
           input("low", "Idade mínima") +
           input("high", "Idade máxima") +
@@ -10683,14 +11202,22 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             "Nome",
           ]) +
           pick("direction", "Ordem", ["Decrescente", "Crescente"]) +
-          "</div><div id=found></div>",
+          "</div></div><div id=found></div>",
         market,
       );
+      function updateFilters(){
+        $("extraSearch").hidden=!state.expanded;
+        $("toggleSearch").setAttribute("aria-expanded",String(!!state.expanded));
+        $("toggleSearch").textContent=state.expanded?"Ocultar filtros":"Mais filtros";
+      }
+      $("toggleSearch").onclick=()=>{state.expanded=!state.expanded;updateFilters()};
+      updateFilters();
+      const found=$("found");
       const inputs = [...document.querySelectorAll(".scout input,.scout select")],
         offset = F.length;
       let delay;
       function show(start = 0) {
-        if (!$("found")) return;
+        if (!found.isConnected) return;
         F.length = offset;
         for (let el of inputs) state[el.id] = el.value;
         let q = normalize(state.needle).trim().split(/\s+/),
@@ -10726,41 +11253,13 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         );
         a.sort((x, y) => (+s.direction ? 1 : -1) * (key(x) > key(y) ? 1 : key(x) < key(y) ? -1 : 0));
         state.start = start;
-        $("found").innerHTML =
+        found.innerHTML =
           row(
             sm(a.length + " resultados • " + (a.length ? start + 1 : 0) + "–" + Math.min(start + 24, a.length)),
             start ? btn("Anterior", () => show(start - 24)) : "",
             a.length > start + 24 ? btn("Mais", () => show(start + 24)) : "",
           ) +
-          "<div class=grid>" +
-          join(
-            a
-              .slice(start, start + 24)
-              .map(({ p, ov: o, v }) =>
-                card(
-                  "<strong>" +
-                    p.name +
-                    " • " +
-                    p.pos +
-                    " " +
-                    o +
-                    "</strong>" +
-                    sm(
-                      (p.type === "free" ? "Livre" : N(p.club)) + " · " + p.age + " anos · POT " + potential(p),
-                    ) +
-                    sm(M(v) + " · salário " + M(p.wage) + " · " + p.years + " ano(s)") +
-                    sm(
-                      tradeTitle(tradeLevel(p)) +
-                        " · Interesse " +
-                        desire(p) +
-                        "%" +
-                        (p.type === "free" ? "" : " · Empréstimo " + M(tradePrice(p, true))),
-                    ) +
-                    btn("Ficha e viabilidade", () => targets(p, () => athleteSearch(state)), "mint"),
-                ),
-              ),
-          ) +
-          "</div>";
+          marketGallery(a.slice(start,start+24).map(o=>o.p),()=>athleteSearch(state),true);
       }
       for (let el of inputs) {
         el.value = state[el.id] ?? el.value;
@@ -11060,6 +11559,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       });
       S.previous = S.champs;
       S.history.unshift(S.champs);
+      archiveRanks();
       S.year++;
       rollover(bonus, promotion, fall, rank, titles.length);
       season();
@@ -11067,20 +11567,17 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       hub();
     }
     function world(l = stateId(me()) ?? (league() === 7 ? 10 : 13)) {
+      F=[];
       let b = S.book[l] || S.book[l - 1],
         games = S.games.filter((g) => g.l === l);
       page(
         "Mundo",
-        row(
+        leagueBar(l,worldKeys(),world)+row(
+          btn("Estatísticas dos jogadores",()=>playerStats(l,0,S.year,0,true),"mint"),
           btn("Tabelas", () => tables()),
           btn("Elencos", () => directory("", 0, () => world(l))),
           btn("Notícias", news),
         ) +
-          select(
-            P.competitions.slice(8).map((x) => x.name),
-            l - 8,
-            (i) => world(i + 8),
-          ) +
           (b
             ? card(
                 "<b>Livro de vagas</b>" +
@@ -11131,7 +11628,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                     esc(C(i).country) +
                     " • " +
                     N(i) +
-                    "</summary>" +
+                    "</summary>" +sm("Técnico · "+esc(managerFor(i).name))+
                     stars(i)
                       .slice(0, 5)
                       .map((p) => p.name + " " + ov(p))
@@ -11143,7 +11640,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       );
     }
     function news() {
-      page("Notícias", join(S.news.slice(0, 35).map(card)) || card("A temporada vai começar."));
+      page("Notícias", join(S.news.slice(0, 35).map(x=>card(esc(x)))) || card("A temporada vai começar."));
     }
     // Finanças e desenvolvimento
     const away = () => S.players.filter((x) => x.outgoing),
@@ -11314,6 +11811,74 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
     function trainMarks(gain, shield) {
       return `<div class=trainMarks>${gain ? "<span>+" + gain + "% de ganho</span>" : ""}${shield ? '<span class="shield">−' + shield + "% de perda</span>" : ""}</div>`;
     }
+    // As mesmas molduras, retratos e regras de olheiro do elenco.
+    function panelAttributes(p) {
+      const k=skills(p);
+      return p.pos==="G"
+        ? [["Reflexo",k.reflex],["Saída",k.rush],["Reposição",k.throwing],["Passe",k.pass],["Defesa",k.def],["Fôlego",k.stam]]
+        : [["Velocidade",k.v],["Drible",k.touch],["Passe",k.pass],["Visão",k.sense],["Chute",k.shot],["Desarme",k.def]];
+    }
+    function portraitPanel(p) {
+      const stats=panelAttributes(p);
+      return `<section class=athletePanel>${deckFace(p)}<div><strong>${esc(p.name)}</strong>
+        ${sm(deckPos(p)+" · Força "+ov(p)+" · "+p.age+" anos")}
+        <b>Potencial ${potentialLabel(p)}</b>
+        <div class=attributeGrid>${join(stats.map(([t,v])=>`<span>${t} <b>${v}</b></span>`))}</div></div></section>`;
+    }
+    const drills=[
+      ["Finalização",2,"Chute"],["Passe e visão",1,"Passe"],["Velocidade e drible",0,"Velocidade"],
+      ["Marcação e desarmes",3,"Desarme"],["Resistência",4,"Fôlego"],["Pênaltis e reflexos",3,"Defesa"],
+    ];
+    function stopReason(p) {
+      if (p.hurt) return "Pausado durante a recuperação";
+      if (ov(p)>=p.cap || p.a[drills[p.drill][1]]>=99) return "Limite de evolução atingido";
+      return "";
+    }
+    function drillProgress(p) {
+      if (p.drill==null) return sm("Sem treino específico");
+      const percent=Math.floor(p.progress||0);
+      return `<div class=drillBar><b>${drills[p.drill][0]}</b> · ${percent}%<progress max=100 value="${percent}"></progress>${sm(stopReason(p)||"Próximo ganho · +1 em "+drills[p.drill][2])}</div>`;
+    }
+    function advanceDrill(p,minutes,report){
+      if(p.drill==null || stopReason(p)) return;
+      const age=p.age<21?1.16:p.age<26?1:p.age<31?.72:.42,
+        ceiling=Math.min(1,(p.cap-ov(p)+1)/6),
+        load=.44+.56*clamp(minutes/90,0,1);
+      p.progress=(p.progress||0)+12*age*ceiling*load*clamp(p.fit/95,.25,1);
+      if(p.progress<100) return;
+      const [name,index,label]=drills[p.drill];
+      p.a[index]++;
+      if(ov(p)>p.cap){p.a[index]--;p.progress=99;return;}
+      p.progress-=100;
+      if([1,2,3,5].includes(p.drill)){
+        p.practiceBonus??={};
+        p.practiceBonus[p.drill]=Math.min(6,(p.practiceBonus[p.drill]||0)+1);
+      }
+      report.push(p.name+" · "+name+" · "+label+" +1");
+    }
+    function workouts(p,back=hub){
+      F=[];
+      const a=[...main(),...base()];
+      if(!a.includes(p))p=a.find(q=>q.drill!=null)||a[0];
+      if(!p)return page("Treino específico",card("Sem atletas disponíveis."),back);
+      const options=p.pos==="G"?[5,1,4]:[0,1,2,3,4];
+      function setFocus(id){
+        if(p.drill===id)return;
+        if(p.drill!=null && p.progress>=1 && !confirm("O progresso parcial será zerado. Os ganhos concluídos permanecem. Continuar?"))return;
+        if(id==null)delete p.drill;else p.drill=id;
+        p.progress=0;save();workouts(p,back);
+      }
+      const active=a.filter(q=>q.drill!=null);
+      page("Treino específico",deckDefs()+'<div class=duo>'+card(
+        '<label>Atleta'+select(a.map(q=>(q.type==="base"?"Base · ":"")+deckPos(q)+" · "+q.name+(q.drill!=null?" • "+drills[q.drill][0]:"")),a.indexOf(p),i=>workouts(a[i],back))+"</label>"+
+        portraitPanel(p)+drillProgress(p)+
+        '<div class=drillOptions>'+join(options.map(i=>btn(drills[i][0],()=>setFocus(i),p.drill===i?"mint":"")))+
+        (p.drill==null?"":btn("Cancelar treino",()=>setFocus(null),"red"))+"</div>"+
+        sm("A cada partida jogada ou simulada, idade, potencial, condição e minutos em campo influenciam o progresso. Lesões pausam o treino. O plano do centro de treinos continua valendo."))+
+        card("<h3>Em treinamento · "+active.length+"</h3>"+(join(active.map(q=>btn(esc(q.name)+drillProgress(q),()=>workouts(q,back),"drillRow")))||sm("Selecione um atleta e escolha o fundamento.")))+
+        "</div>"+(S.lastTraining?card(esc(S.lastTraining)):""),back);
+    }
+
     function training(tab = 0, filter = 0, back = hub) {
       F = [];
       const current = programs[S.plan],
@@ -11324,7 +11889,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       };
       const effect = `<div class=trainHead><div><small>PLANO COLETIVO</small><strong>${current.title}</strong></div><div><small>COMISSÃO</small><strong>${S.staff.length}/2</strong></div><div><small>CAIXA</small><strong>${M(S.cash)}</strong></div></div>`;
       let body =
-        effect +
+        effect +btn("Treino específico",()=>workouts(null,()=>refresh()))+
         `<div class=trainTabs>${join(["Planos", "Individual", "Auxiliares"].map((t, i) => btn(t, () => refresh(i, 0), i === tab ? "mint" : "")))}</div>`;
       if (tab === 0) {
         body += `<p class=trainNote>Os treinos são automáticos após cada partida jogada ou simulada. O plano coletivo vale para o elenco e a base, salvo escolhas individuais.</p><div class=plans>${join(
@@ -11495,7 +12060,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         reindex();
       }
       S.negotiations = (S.negotiations || []).filter((n) => n.until >= S.count);
-      S.news.unshift((d > 0 ? "Vitória" : d < 0 ? "Derrota" : "Empate") + " • " + L(g.l));
+      S.news.unshift((d>0?"Vitória":d<0?"Derrota":"Empate")+" de "+me().name+" sob o comando de "+managerFor(S.id).name+" • "+P.competitions[g.l].name);
       for (let p of [...main(), ...base()]) {
         let youth = p.type === "base",
           played = (youth && !p.hurt) || used.includes(p),
@@ -11529,6 +12094,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
 
         p.openOVR ??= old;
         grow(p, r, played, me().academyQuality, true);
+        advanceDrill(p,played?(youth?65:(g.minutes?.[p.id]??90)):0,report);
         if (old !== ov(p)) report.push(p.name + " " + (ov(p) > old ? "+" : "") + (ov(p) - old) + " OVR");
       }
       S.lastTraining = report.join(" • ") || "Nenhuma mudança de overall nesta rodada.";
@@ -11597,12 +12163,15 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           p.club = p.loan.from;
           p.wage = p.loan.original;
           p.type = "market";
+          delete p.drill;
+          delete p.progress;
           p.years = p.loan.years || 1;
           delete p.loan;
           S.news.unshift(p.name + " voltou do empréstimo");
         }
         if (p.type === "base" && p.age > 20) {
           p.type = "free";
+          delete p.drill;delete p.progress;
           S.academy.unshift(p.name + " • fim da transição");
         }
         if (p.type === "obs") {
@@ -11680,6 +12249,8 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         } else if (p.minutes < 100) p.moral = Math.min(100, p.moral + 2);
       }
       if (!["main", "base"].includes(t)) {
+        delete p.drill;
+        delete p.progress;
         delete p.plan;
         delete p.openOVR;
         p.protectedPoints = p.bonusPoints = 0;
@@ -11742,7 +12313,8 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
             sm(esc(p.story || "")) +
             sm(p.history.slice(-4).join(" • ")),
         ) +
-          "Foco " +
+          (["base","main"].includes(p.type)?drillProgress(p)+btn("Treino específico",()=>workouts(p,()=>profile(p,back))) : "")+
+          " Foco " +
           select(attrs, p.focus, (i) => {
             p.focus = i;
             save();
@@ -12016,7 +12588,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       let a = S.players.filter((p) => p.type === "obs").reverse();
       page(
         "Base Aurora",
-        row(
+        deckDefs()+row(
           btn("Jovens " + base().length + "/8", () => academy()),
           btn("Observados", () => academy(1)),
           btn("Olheiros " + scoutTeam().length + "/3", () => scouts(), "gold"),
@@ -12030,11 +12602,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                   a.map((p) => {
                     let cost = value(p) * 0.18;
                     return card(
-                      p.name +
-                        " • " +
-                        p.pos +
-                        " " +
-                        ov(p) +
+                      portraitPanel(p) +
                         sm(summary(p)) +
                         (p.watch ? sm(esc(p.watch) + " • Precisão " + p.know + "%") : "") +
                         btn("Contratar " + M(cost) + " • salário " + M(p.wage), () => {
@@ -12059,10 +12627,11 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                     );
                   }),
                 )
-              : join(
+              : base().length ? "<div class=duo>"+join(
                   base().map((p) =>
                     card(
-                      btn(p.name + " • " + p.pos + " " + ov(p), () => profile(p, academy)) +
+                      portraitPanel(p)+drillProgress(p)+
+                        row(btn("Gerenciar atleta",()=>profile(p,academy),"mint"),btn("Treinar",()=>workouts(p,academy))) +
                         sm(summary(p)) +
                         sm("Olheiro " + p.know + "% • " + p.assists + " assistências") +
                         attrs[p.focus] +
@@ -12074,7 +12643,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                         (p.age >= 19 ? " • Em transição" : ""),
                     ),
                   ),
-                ) || card("Sem jovens. Confira os observados.")),
+                )+"</div>" : card("Sem jovens. Confira os observados.")),
       );
     }
     // Mercado
@@ -12292,17 +12861,14 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         .map((p) => [p, by(p)])
         .sort((a, b) => a[1] - b[1])
         .map((x) => x[0]);
+      const visible=a.slice(0,36);
+      const pending=(S.negotiations||[]).map(n=>[n,S.players.find(p=>p.id===n.id)]).filter(([,p])=>p);
+      const themes=[...new Set([...visible,...pending.map(([,p])=>p)].map(marketClub))];
       page(
         "Mercado",
-        btn("Pesquisar atletas", () => athleteSearch(), "gold") +
-          tradeHint() +
-          sm(
-            "Mostrando " +
-              Math.min(36, a.length) +
-              " de " +
-              a.length +
-              " atletas. Use a pesquisa para consultar todos.",
-          ) +
+        deckDefs(themes)+
+        '<div class=marketIntro>'+btn("Pesquisar atletas", () => athleteSearch(), "gold") +
+          marketRules()+sm("Verba <b>"+M(fund)+"</b> · Folha livre <b>"+M(S.limit-payroll)+"</b> · "+statusText())+"</div>"+
           join(
             (S.offers || []).map((o) => {
               let p = main().find((x) => x.id === o.id);
@@ -12311,36 +12877,19 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                 : "";
             }),
           ) +
-          sm("Verba " + M(available()) + " • Folha livre " + M(S.limit - wage()) + " • " + statusText()) +
-          (S.negotiations?.length
-            ? card(
-                "<b>Negociações em curso</b>" +
-                  join(
-                    S.negotiations.map((n) => {
-                      let p = S.players.find((p) => p.id === n.id);
-                      return row(
-                        btn(
-                          p.name +
-                            " • etapa " +
-                            n.stage +
-                            " · " +
-                            (n.until - S.count + 1) +
-                            " jogo(s)" +
-                            (n.rival != null ? " · disputa com " + N(n.rival) : ""),
-                          () => deal(p, n.stage, n.fee, n.loan, n.salary, n.years, n.role, n.terms),
-                        ),
-                        btn("Encerrar", () => {
-                          S.negotiations = S.negotiations.filter((x) => x !== n);
-                          save();
-                          market();
-                        }),
-                      );
-                    }),
-                  ),
-              )
-            : "") +
-          row(
-            select(["Todas", "Goleiro", "Defesa", "Meio", "Ataque"], filter, (i) =>
+          (pending.length ? card("<b>Negociações em curso</b>"+join(pending.map(([n,p])=>
+            '<div class="marketPending">'+
+              btn(deckFace(p,-1,null,"-"+themes.indexOf(marketClub(p)))+
+                `<span>${esc(p.name)}${sm("Etapa "+n.stage+" · "+(n.until-S.count+1)+" jogo(s)"+(n.rival!=null?" · disputa com "+N(n.rival):""))}Retomar ›</span>`,
+                ()=>deal(p,n.stage,n.fee,n.loan,n.salary,n.years,n.role,n.terms),"resumeDeal")+
+              btn("Encerrar",()=>{
+                S.negotiations=S.negotiations.filter(x=>x!==n);
+                save();
+                market(filter,sort,region,mode);
+              })+"</div>"
+          ))) : "")+
+          '<div class=marketFilters>'+join([
+            select(["Todas as posições", "Goleiro", "Defesa", "Meio", "Ataque"], filter, (i) =>
               market(i, sort, region, mode),
             ),
             select(["Menor valor", "Overall", "Idade", "Potencial", "Salário", "Vontade"], sort, (i) =>
@@ -12379,29 +12928,9 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
                 market,
               ),
             ),
-          ) +
-          (a.length ? "" : card("Nenhum alvo com estes filtros.")) +
-          "<div class=grid>" +
-          join(
-            a
-              .slice(0, 36)
-              .map((p) =>
-                card(
-                  "<b>" +
-                    p.name +
-                    " • " +
-                    p.pos +
-                    " " +
-                    ov(p) +
-                    "</b>" +
-                    sm((p.type === "free" ? "Livre" : N(p.club)) + " • " + summary(p)) +
-                    sm("Salário " + M(p.wage) + " • Vontade " + desire(p) + "%") +
-                    esc(p.story || "") +
-                    row(btn("Negociar " + M(openingBid(p)), () => targets(p))),
-                ),
-              ),
-          ) +
-          "</div>",
+          ])+'</div>'+
+          `<div class=marketCount><b>Atletas para contratar</b><span>${Math.min(36,a.length)} de ${a.length} atletas</span></div>`+
+          marketGallery(visible,()=>market(filter,sort,region,mode),false,themes),
       );
     }
     function deal(
@@ -12439,14 +12968,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
 
       page(
         stage + "/3 • " + ["", "Clube", "Agente", "Fechamento"][stage],
-        card(
-          "<b>" +
-            p.name +
-            " • " +
-            "Agente " +
-            agent.toLowerCase() +
-            "</b>" +
-            sm("Vontade " + desire(p) + "% • " + (loan ? "Empréstimo anual" : "Compra")) +
+        deckDefs(marketClub(p))+card(
+          `<div class=dealPlayer>${deckFace(p)}<div><b>${esc(p.name)}</b>
+            ${sm((p.type==="free"?"Livre":N(p.club))+" · "+deckPos(p)+" · Força "+ov(p)+" · POT "+potentialLabel(p))}
+            ${sm("Agente "+agent.toLowerCase()+" · Vontade " + desire(p) + "% · " + (loan ? "Empréstimo anual" : "Compra"))}</div></div>`+
             (stage === 1 && fee ? "Valor de mercado " + M(value(p)) + " • " : "") +
             "Taxa " +
             M(fee) +
@@ -12780,6 +13305,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         }
         rebuild();
         reindex();
+        migrateStats();
         opt = { ...opt, transfers: 1, ...S.settings };
         hub();
       } catch {
@@ -12968,6 +13494,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           !p.history.length &&
           !p.clause &&
           !p.hurt &&
+          !p.practiceBonus &&
           !p.changed &&
           !p.loan
         ) {
@@ -13125,7 +13652,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       $("query").oninput = filterClubs;
       filterClubs();
     }
-    function squadBook(id, back = S ? roster : home, q = "") {
+    function squadBook(id, back = S ? roster : home, q = "", choice) {
       F = [];
       const lists = careerLists(),
         a = lists[id],
@@ -13134,6 +13661,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       page(
         lists === archive ? "Elenco de referência" : "Elenco da carreira",
         `<section class=booktitle>${badge(c)}<div><b>${esc(c.name)}</b>${sm(esc(a.name) + " · " + a.a.flat().length + " jogadores")}</div></section>
+        ${managerInfo(managerFor(id,choice))}
         <p class=seasonInfo>${a.partial ? "<b>Lista parcial.</b> Nem todas as vagas têm um nome confirmado. " : ""}${lists === archive ? "Referência de 25/12/2026 com projeções para 2027." : "Lista com as transferências desta carreira."} Homônimos podem mostrar ano aproximado. Atributos simulados. ${lists === archive && expanded(P) && academyPlaces(c) > 0 ? esc(academyPlaces(c) + " vagas completadas pela base na carreira.") : ""}</p>
         <div class=fullroster>${join(a.a.map((names, k) => `<section><h3>${["Goleiros", "Defensores", "Meias", "Atacantes"][k]} <span>${names.length}</span></h3>${!names.length ? sm("Reposição pela base") : ""}${join(names.map((n) => `<div class="${term && normalize(n).includes(term) ? "matched" : ""}">${esc(n)}</div>`))}</section>`))}</div>
 </div>`,
