@@ -843,16 +843,6 @@
       color: #ffda4b;
       flex-shrink: 0;
     }
-    .panelGrid {
-      display: grid;
-      gap: 11px;
-      grid-template-columns: repeat(6, 1fr);
-    }
-    .panelGrid > * {
-      min-width: 0;
-      grid-column: span 2;
-      margin: 0;
-    }
     .tile,
     .duel {
       position: relative;
@@ -901,11 +891,6 @@
       color: #ccdcff;
       font-size: 25px;
       line-height: 22px;
-    }
-    .duel,
-    .panelGrid > article {
-      grid-column: span 4;
-      grid-row: span 2;
     }
     .duel {
       background: radial-gradient(ellipse at top, #36579c, #172c60 70%);
@@ -1163,19 +1148,6 @@
         font-size: 12px;
         padding: 11px;
       }
-      .panelGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .panelGrid > * {
-        grid-column: span 1;
-        grid-row: auto;
-      }
-      .panelGrid > .duel,
-      .panelGrid > article,
-      .alerts {
-        grid-column: 1/-1;
-      }
       .tile,
       .duel {
         padding: 11px;
@@ -1229,18 +1201,6 @@
       }
       .alerts small {
         margin-top: 6px;
-      }
-      .panelGrid > .fin {
-        grid-column: 1/-1;
-        display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: center;
-      }
-      .panelGrid > .fin .tileTitle span {
-        display: none;
-      }
-      .panelGrid > .fin small:nth-child(4) {
-        text-align: right;
       }
     }
     @media (max-height: 740px) {
@@ -1703,9 +1663,6 @@
     .trainTile {
       background: linear-gradient(130deg, #086664, #164170);
     }
-    .panelGrid > .alerts {
-      grid-column: 1/-1;
-    }
     .planfield {
       width: 47%;
     }
@@ -1713,28 +1670,11 @@
       width: 17px;
       line-height: 17px;
     }
-    @media (min-width: 741px) {
-      .panelGrid > .allclubs {
-        grid-column: span 2;
-      }
-    }
     @media (max-width: 740px) {
       .playerPlans,
       .coachGrid,
       .plans {
         grid-template-columns: minmax(0, 1fr);
-      }
-      .panelGrid > .trainTile {
-        grid-column: 1/-1;
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .panelGrid > .trainTile .tileTitle span {
-        display: none;
-      }
-      .panelGrid > .trainTile small {
-        color: #b4fff2;
       }
       .trainHead {
         padding: 12px;
@@ -3743,35 +3683,19 @@
     }
   /* A central usa navegação lateral. O campo e os controles têm layout próprio. */
 main.dashboard,main.career:not(:has(#game)){max-width:1220px}
-.hubNav{display:none}
-.hubGroup{display:contents}
-.hubGroup>*{grid-column:span 2;min-width:0;margin:0}
-.hubGroup>.duel,.hubGroup>article{grid-column:span 4;grid-row:span 2}
-.hubGroup>.alerts{grid-column:span 4}
 @media(min-width:1001px){
- .dashboard .panelGrid{grid-template-columns:repeat(8,minmax(0,1fr));grid-auto-flow:dense}
- .dashboard .tile{justify-content:center}
  .dashboard .clubbar{padding-block:8px}
  .career:has(.athletePanel) .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1000px),(max-height:550px){
  .dashboard{padding:7px 10px}
- .dashboard .panelGrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none;padding-bottom:5px;overscroll-behavior-x:contain}
- .panelGrid>.hubGroup{display:grid;gap:9px;flex:0 0 100%;grid-template-columns:repeat(3,minmax(0,1fr));scroll-snap-align:start;scroll-snap-stop:always}
- .hubGroup>*{grid-column:span 1}
- .hubGroup>.duel,.hubGroup>article,.hubGroup>.alerts{grid-column:span 2}
- .hubNav{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 8px}
- .hubNav button,.career .leagueBar button{font-size:25px;line-height:1;border-radius:10px;padding:2px 18px;min-height:38px;color:#61f6d9}
+ .career .leagueBar button{font-size:25px;line-height:1;border-radius:10px;padding:2px 18px;min-height:38px;color:#61f6d9}
  .dashboard .statstrip{margin-bottom:4px}
  .dashboard .tile{padding:11px}
  .dashboard .tileTitle{font-size:14px}
  .dashboard .planfield{display:none}
  .dashboard .duel .row{margin:2px 0}
  .dashboard .tileTitle>span{display:none}
-}
-@media(max-width:620px){
- .panelGrid>.hubGroup{grid-template-columns:repeat(2,minmax(0,1fr))}
- .hubGroup>.duel,.hubGroup>article{grid-row:auto}
 }
 @media(orientation:portrait) and (max-width:1000px){
  .dashboard .statstrip:after{content:"↻ Vire o celular para ver a carreira na horizontal";flex-basis:100%;font-size:12px;color:#8af2df;text-align:center}
@@ -3785,7 +3709,6 @@ main.dashboard,main.career:not(:has(#game)){max-width:1220px}
  .dashboard .clubbar .crest{--size:34px}
  .dashboard .clubbar button,.career>header button{min-height:36px;padding:5px 9px}
  .dashboard .statstrip{padding:4px 10px;font-size:12px}
- .dashboard .hubNav{margin:2px 0 5px;font-size:14px}
  .dashboard .duel{padding:7px 10px;gap:3px}
  .dashboard .duel .crest{--size:32px}
  .dashboard .duel .pre{font-size:13px}
@@ -3866,14 +3789,10 @@ article button.rankLine:hover{box-shadow:inset 0 0 0 2px #2681b0}
  .dashboard .duel .versus{gap:4px}
  .dashboard .agenda .dateRow{margin:0}
  .dashboard .agenda .crest{--size:20px}
- .dashboard .hubGroup .tile{gap:4px;padding:9px}
 }
 
 .staffSetup [hidden]{display:none!important}
 @media(orientation:landscape) and (max-width:620px){
- .panelGrid>.hubGroup:first-child{grid-template-columns:repeat(3,minmax(0,1fr))}
- .hubGroup .tile .tileTitle{font-size:12px}
- .hubGroup .tile .dateRow em{display:none}
  .dashboard .clubName small{display:block;white-space:normal;margin:1px 0}
  .dashboard .clubName{min-width:0;overflow-wrap:anywhere}
  .dashboard .clubbar{height:auto}
@@ -3990,6 +3909,157 @@ article button.rankLine:hover{box-shadow:inset 0 0 0 2px #2681b0}
 .marketPending small{font-size:12px}
 @media(max-width:410px){.marketPending .resumeDeal{grid-template-columns:64px minmax(0,1fr);font-size:13px}}
 
+  /* Central da carreira. Os três painéis usam a mesma faixa de navegação. */
+  body:has(#careerHub) {
+    background:radial-gradient(ellipse 74% 92% at 50% 29%,#376bc4 0%,#183779 43%,#0b1a3d 78%,#07132c 100%) fixed;
+  }
+  main.dashboard:has(#careerHub) {
+    --u:clamp(6px,min(1vw,1.94dvh),14.4px);
+    --title:clamp(12px,calc(1.58 * var(--u)),22px);
+    --copy:clamp(11px,calc(1.36 * var(--u)),19px);
+    --gap:calc(1.06 * var(--u));
+    --inset:max(7px,env(safe-area-inset-left),env(safe-area-inset-right));
+    display:flex;flex-direction:column;max-width:1460px;min-height:100dvh;
+    padding:max(3px,env(safe-area-inset-top)) var(--inset) max(var(--gap),env(safe-area-inset-bottom));
+    color:#f8fbff;
+  }
+  .dashboard:has(#careerHub) .clubbar {
+    background:#f6f7f5;border-radius:calc(var(--u)*1.1) calc(var(--u)*1.1) 0 0;
+    height:auto;min-height:calc(var(--u)*6.25);gap:var(--gap);padding:calc(.62 * var(--u)) var(--gap);
+  }
+  .dashboard:has(#careerHub) .clubbar button {
+    width:max(40px,calc(5.1 * var(--u)));min-height:max(33px,calc(4.1 * var(--u)));padding:0;
+    background:#1c3569;
+  }
+  .dashboard:has(#careerHub) .clubbar button svg {width:calc(2.2 * var(--u));height:calc(2.2 * var(--u))}
+  .dashboard:has(#careerHub) .clubbar .crest {--size:calc(3.8 * var(--u));flex:none}
+  .dashboard:has(#careerHub) .clubbar .staffLook {height:calc(4.35 * var(--u));width:calc(2.9 * var(--u))}
+  .dashboard:has(#careerHub) .clubName {display:flex;align-items:baseline;gap:3px var(--gap);flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+  .dashboard:has(#careerHub) .clubName b {font-size:calc(1.13 * var(--title));letter-spacing:-.3px}
+  .dashboard:has(#careerHub) .clubName small {display:inline;font-size:var(--copy);margin:0}
+  .dashboard:has(#careerHub) .statstrip {
+    min-height:calc(2.55 * var(--u));margin:0;padding:calc(.34 * var(--u)) var(--gap);
+    border-radius:0 0 var(--gap) var(--gap);font-size:var(--copy);background:#081b3aab;align-items:center;
+  }
+  #careerHub{touch-action:pan-y;flex:1 0 auto}
+  #careerHub .hubNav{
+    display:grid;align-items:center;grid-template-columns:auto 1fr auto;
+    margin:calc(.22 * var(--u)) 0 calc(.62 * var(--u));gap:6px;
+  }
+  #hubTitle{text-align:center;font-size:var(--title);line-height:1.12;font-weight:800}
+  #careerHub .hubArrow{
+    display:grid;place-items:center;cursor:pointer;touch-action:manipulation;user-select:none;
+    width:max(48px,calc(5.38 * var(--u)));min-height:max(36px,calc(4.2 * var(--u)));
+    border-radius:var(--gap);border:1px solid #7096c488;background:#163761;
+    padding:0;color:#64f2d9;
+  }
+  #careerHub .hubArrow:hover{background:#235080}
+  #careerHub .hubArrow svg{width:43%;max-height:calc(2.6 * var(--u));pointer-events:none}
+  #careerHub .hubNext svg{transform:rotate(180deg)}
+  #hubStage{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:stretch;
+  }
+  #hubStage>*{grid-column:auto;min-width:0;width:100%;margin:0;overflow-wrap:anywhere}
+  #hubStage .tile,#hubStage .duel{
+    border:1px solid #90bae58c;border-radius:calc(1.26 * var(--u));box-shadow:0 3px 0 #0611289c;
+    gap:calc(.72 * var(--u));padding:var(--gap);text-align:left;
+    background:linear-gradient(119deg,#28548fba,#122552d9);
+  }
+  #hubStage .tile{justify-content:flex-start}
+  #hubStage .tileTitle{
+    display:flex;align-items:center;text-transform:uppercase;font-size:var(--title);font-weight:800;
+    gap:calc(1.2 * var(--u));letter-spacing:.1px;line-height:1.2;
+  }
+  #hubStage .tileTitle svg{margin:0;flex:none;width:calc(2.22 * var(--u));height:calc(2.22 * var(--u));color:#70f5d8}
+  #hubStage .tile strong{font-size:calc(2.68 * var(--u));font-weight:800;line-height:1.06}
+  #hubStage .tile small,#hubStage .dateRow{
+    margin:0;font-size:var(--copy);line-height:1.22;font-weight:600;opacity:.96;
+  }
+  #hubStage[data-page="1"]{grid-template-rows:auto auto}
+  #hubStage[data-page="1"]>:first-child{grid-column:1/3;grid-row:1/3}
+  #hubStage .duel{
+    background:radial-gradient(ellipse 86% 140% at 57% 5%,#4b8ee4,#22529b 42%,#0c1c42 77%);
+    border-top:calc(.47 * var(--u)) solid #ffcf3d;min-height:calc(28.5 * var(--u));
+    gap:calc(.42 * var(--u));padding:calc(.84 * var(--u)) var(--gap);
+  }
+  #hubStage .duel .tileTitle{font-size:calc(.92 * var(--title))}
+  #hubStage .duel .pre>small{font-size:var(--copy);margin:0 0 calc(.3 * var(--u))}
+  #hubStage .duel .versus{margin:0;grid-template-columns:minmax(0,1fr) 1.6em minmax(0,1fr);gap:0}
+  #hubStage .duel .versus .crest{--size:calc(3.58 * var(--u));display:block;margin:auto}
+  #hubStage .duel .versus b{font-size:calc(1.12 * var(--title));margin:calc(.46 * var(--u)) 0 0;line-height:1.1}
+  #hubStage .duel .versus small{font-size:calc(.96 * var(--copy));margin:calc(.1 * var(--u)) 0;line-height:1.2}
+  #hubStage .duel .versus strong{font-size:calc(3 * var(--u))}
+  #hubStage .duel .row{gap:var(--gap);margin:calc(.28 * var(--u)) 0 0}
+  #hubStage .duel button,#hubStage .duel select{
+    min-height:max(30px,calc(3.78 * var(--u)));font-size:calc(.95 * var(--title));
+    border-radius:calc(1.24 * var(--u));padding:calc(.48 * var(--u)) var(--gap);
+  }
+  #hubStage .duel select{background:#091d45dd}
+  #hubStage .duel .gold{background:linear-gradient(#ffda53,#ffbd19);box-shadow:0 3px #e59222}
+  #hubStage .duel .mint{background:linear-gradient(#64f7cb,#36e4c4)}
+  #hubStage .duel .row button{font-weight:600}
+  #hubStage .duel .gold svg{width:calc(2 * var(--u));height:calc(2 * var(--u))}
+  #hubStage .duel .openSheets{background:#102d53a1;margin-top:calc(.3 * var(--u));color:#87ffe0}
+  #hubStage .squadTile{flex:none}
+  #hubStage .squadTile small{margin-top:calc(.28 * var(--u))}
+  #hubStage .agenda{gap:calc(.46 * var(--u))}
+  #hubStage .dateRow{display:flex;gap:calc(.76 * var(--u))}
+  #hubStage .dateRow svg.crest{--size:calc(2.18 * var(--u));flex:none}
+  #hubStage .dateRow b{white-space:normal;overflow:visible}
+  #hubStage .dateRow em{display:inline;color:#e1edff;font-size:calc(.94 * var(--copy));flex:none}
+  #hubStage .trades{background:linear-gradient(125deg,#15497c,#0b5db6)}
+  #hubStage .youth{background:linear-gradient(125deg,#573a96,#514ebe)}
+  #hubStage .fin{background:linear-gradient(125deg,#058373,#086069)}
+  #hubStage .trainTile{background:linear-gradient(125deg,#087561,#046c9d)}
+  #hubStage[data-page="2"] .tile:nth-child(5){background:linear-gradient(125deg,#084a9c,#19499d)}
+  #hubStage[data-page="2"] .tile:nth-child(-n+3){min-height:calc(13.18 * var(--u))}
+  #hubStage[data-page="2"] .tile:nth-child(n+4){min-height:calc(7.22 * var(--u))}
+  #hubStage[data-page="3"] .tile{min-height:calc(5.35 * var(--u));justify-content:center}
+  #hubStage[data-page="3"] .tile:nth-child(-n+2),#hubStage .allclubs{background:linear-gradient(125deg,#174a87,#1057ab)}
+  #hubStage .wins,#hubStage .wins .tileTitle svg{color:#ffd556}
+  #hubStage[data-page="3"] .alerts{display:flex;grid-column:span 2;flex-direction:row;justify-content:flex-start;align-items:center;gap:calc(.55 * var(--u))}
+  #hubStage .alerts .tileTitle{flex:none}
+  #hubStage .alerts small{font-size:calc(.94 * var(--copy))}
+  .dashboard:has(#careerHub)>.row{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:calc(1.35 * var(--u)) 0 0;gap:var(--gap)
+  }
+  .dashboard:has(#careerHub)>.row>button{
+    padding:calc(.62 * var(--u));min-height:max(33px,calc(5.08 * var(--u)));
+    border-radius:calc(1.26 * var(--u));font-size:var(--title);background:linear-gradient(135deg,#173d6a,#122752);
+  }
+  @media(orientation:portrait) {
+    main.dashboard:has(#careerHub){--u:8px;--copy:13px;--title:14px}
+    #careerHub .hubNav{margin-block:8px}
+    #careerHub .hubArrow{min-height:42px}
+    #hubStage{grid-template-columns:repeat(2,minmax(0,1fr))}
+    #hubStage .duel button,#hubStage .duel select{min-height:41px}
+    #hubStage .duel .versus .crest{--size:46px}
+    #hubStage .overview,#hubStage .agenda{grid-column:1/-1}
+    #hubStage .dateRow svg.crest{--size:23px}
+    #hubStage .alerts{flex-wrap:wrap}
+    #hubStage .tileTitle{font-size:13px}
+    #hubStage .tile{padding:11px}
+    .dashboard:has(#careerHub)>.row>button{font-size:13px}
+  }
+  @media(orientation:landscape) and (max-height:389px){
+    main.dashboard:has(#careerHub){padding-block:max(2px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-bottom))}
+    .dashboard:has(#careerHub) .clubbar{min-height:37px;padding-block:2px}
+    .dashboard:has(#careerHub)>.row{margin-top:6px}
+    .dashboard:has(#careerHub)>.row>button{min-height:32px}
+    #hubStage .duel{gap:2px;padding-block:4px}
+    #hubStage .duel .versus b{margin-top:2px}
+  }
+  @media(orientation:landscape) and (max-height:345px){
+    main.dashboard:has(#careerHub){--u:5.8px;--gap:5px}
+    .dashboard:has(#careerHub) .clubbar button{min-height:30px}
+    .dashboard:has(#careerHub) .clubbar{min-height:34px}
+    .dashboard:has(#careerHub)>.row>button{min-height:30px}
+    #hubStage .duel{gap:1px}
+    #hubStage .duel button,#hubStage .duel select{min-height:28px}
+    #hubStage .duel .row{margin-top:1px}
+    #hubStage .duel .openSheets{margin-top:3px}
+    #hubStage .duel .versus .crest{--size:19px}
+  }
   </style>
   <main id="app"></main>
   <script>
@@ -5920,6 +5990,11 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           updateMethod();
           return;
         }
+        if ((e.key==="ArrowLeft" || e.key==="ArrowRight") && !e.altKey && !e.ctrlKey && !e.metaKey &&
+            stepHub(e.key==="ArrowLeft"?-1:1)) {
+          e.preventDefault();
+          return;
+        }
         if (pk && pk.key(e, true)) {
           e.preventDefault();
           e.stopImmediatePropagation();
@@ -5973,7 +6048,16 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       $("pad").style.height =
         land && !immersive ? "100%" : Math.max(2 * bh + 10, stick) + (!immersive ? lift : 0) + "px";
     }
+    // O foco nos seletores mantém a navegação nativa de formação e postura.
+    function stepHub(direction, shoulder=false) {
+      const hub=$("careerHub");
+      if (!hub || G || pk || $("overlay")) return false;
+      if (!shoulder && document.activeElement?.matches("select,input,textarea,[contenteditable]")) return false;
+      hub.navigate(direction);
+      return true;
+    }
     function padMenu(key) {
+      if ((key==="left" || key==="right") && stepHub(key==="left"?-1:1)) return;
       const root = $("pk") || $("overlay") || $("app");
       const options = [...root.querySelectorAll("button,select,summary,input:not([type=file])")].filter(
         (el) => !el.disabled && el.getClientRects().length,
@@ -6286,6 +6370,10 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         G.pad(x, y, b, old);
         return;
       }
+      // L1/R1 só mudam a tela da central. Respeitar remapeamentos dos menus.
+      if ((newIndex===4 || newIndex===5) &&
+          !["ok","back","up","down","left","right"].some(k=>map[k]===newIndex) &&
+          stepHub(newIndex===4?-1:1,true)) return;
       const nav = ["ok", null, null, null, null, null, "back", "up", "down", "left", "right"];
       for (let i = 0; i < nav.length; i++)
         if (nav[i] && b[i] && (!old[i] || (i >= 7 && now - padAt > 230))) {
@@ -7177,8 +7265,11 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         select(shapes, S.formation, (i) => {
           S.formation = i;
           save();
-          if (document.querySelector(".versus")) hub();
-          else roster();
+          if ($("careerHub")) {
+            const keepFocus=document.activeElement===document.querySelector("#hubStage select");
+            hub();
+            if (keepFocus) document.querySelector("#hubStage select")?.focus({preventScroll:true});
+          } else roster();
         }),
         select(["Defensiva", "Equilibrada", "Ofensiva"], S.mind, (i) => {
           S.mind = i;
@@ -7199,15 +7290,7 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
       const g = next(),
         id = S.id;
       const item = (text, i, f, body = "", cls = "") =>
-        btn(`<span class=tileTitle>${icon(i)}${text}<span>›</span></span>${body}`, f, "tile " + cls);
-      let field = `<div class=planfield>${["A", "M", "D", "G"]
-        .map(
-          (roleKey) =>
-            `<div>${team()
-              .map((p, i) => (role(i) === roleKey ? `<i>${eff(p, i)}</i>` : ""))
-              .join("")}</div>`,
-        )
-        .join("")}</div>`;
+        btn(`<span class=tileTitle>${icon(i)}${text}</span>${body}`, f, "tile " + cls);
       let fixture = g
         ? `<div class=duel><div class=tileTitle>${icon(10)}Próxima partida</div>${preview(g)}${tactics()}
           ${row(
@@ -7232,23 +7315,43 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
         )
         .join("");
       let notices = main().filter((p) => p.years === 1).length + " contratos no último ano";
+      const sections = [
+        ["Partida e elenco",
+          fixture +
+          item("Meu elenco", 5, roster,
+            `<div class=squadTile><div><strong>${shapes[S.formation]}</strong>${sm(main().length + " profissionais")}${sm("Condição " + (Math.round(avg(team().map((p) => p.fit))) || 0) + "%")}</div></div>`, "overview") +
+          item("Calendário", 10, calendar, dates || sm("Ver resultados da temporada"), "agenda")],
+        ["Gestão do clube",
+          item("Mercado", 7, market, `<strong>${M(S.budget)}</strong>${sm("Verba para transferências")}${sm(notices)}`, "trades") +
+          item("Base Aurora", 6, academy, `<strong>${base().length}/8</strong>${sm("Jovens na base")}${sm(base().filter((p) => p.age >= 18).length + " em transição")}`, "youth") +
+          item("Finanças", 8, finance, `<strong>${M(S.limit - wage())}</strong>${sm("Livre na folha")}${sm(statusText())}`, "fin") +
+          item("Treinos", 14, () => training(), sm(programs[S.plan].title + " · " + S.staff.length + "/2 auxiliares"), "trainTile") +
+          item("Treino específico", 14, () => workouts(), sm([...main(),...base()].filter(p=>p.drill!=null).length+" atletas em treino")) +
+          item("Médico", 0, medical, sm(main().filter((p) => p.hurt).length + " afastados"))],
+        ["Competições e notícias",
+          item("Tabelas", 11, () => tables()) +
+          item("Mundo", 9, () => world()) +
+          item("Troféus", 13, trophies, "", "wins") +
+          item("Clubes", 9, () => directory(), "", "allclubs") +
+          item("Notícias", 12, news, sm(esc(S.news[0] || "A diretoria espera uma boa estreia.")), "alerts")],
+      ];
+      const arrow = dir =>
+        `<button type="button" class="hubArrow hubSide ${dir<0 ? "hubPrev" : "hubNext"}" data-step="${dir}" aria-controls="hubStage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M15 5 9 12l6 7"/></svg>
+        </button>`;
       $("app").className = "dashboard";
       $("app").innerHTML =
         `<div class=clubbar>${btn(icon(0).replace(paths[0], "M15 5L8 12L15 19"), home, "backhome")}${badge(me())}${managerArt(managerFor(id))}<div class=clubName><b>${N(id)}</b>${sm((S.coach ? esc(S.coach) + " · " : "") + "Temporada " + S.year)}</div>${btn(icon(2), () => settings(hub), "gear")}</div>
         <div class=statstrip><span>${pos()}º · ${L(league())}</span><b>Caixa ${M(S.cash)}</b></div>
-        <nav class=hubNav><button aria-label="Seção anterior">‹</button><strong aria-live="polite">Partida</strong><button aria-label="Próxima seção">›</button></nav>
-        <div class=panelGrid><section class=hubGroup>${fixture}
-        ${item("Meu elenco", 5, roster, `<div class=squadTile><div><strong>${shapes[S.formation]}</strong>${sm(main().length + " profissionais")}${sm("Condição " + (Math.round(avg(team().map((p) => p.fit))) || 0) + "%")}</div>${field}</div>`, "overview")}
-        ${item("Calendário", 10, calendar, dates || sm("Ver resultados da temporada"), "agenda")}
-        </section><section class=hubGroup>
-        ${item("Mercado", 7, market, `<strong>${M(S.budget)}</strong>${sm("Verba para transferências")}${sm(notices)}`, "trades")}
-        ${item("Base Aurora", 6, academy, `<strong>${base().length}/8</strong>${sm("Jovens na base")}${sm(base().filter((p) => p.age >= 18).length + " em transição")}`, "youth")}
-        ${item("Finanças", 8, finance, `<strong>${M(S.limit - wage())}</strong>${sm("Livre na folha")}${sm(statusText())}`, "fin")}
-        ${item("Treinos", 14, () => training(), sm(programs[S.plan].title + " · " + S.staff.length + "/2 auxiliares"), "trainTile")}
-        ${item("Treino específico",14,()=>workouts(),sm([...main(),...base()].filter(p=>p.drill!=null).length+" atletas em treino"))}
-        ${item("Médico", 0, medical, sm(main().filter((p) => p.hurt).length + " afastados"))}</section><section class=hubGroup>${item("Tabelas", 11, () => tables())}${item("Mundo", 9, () => world())}${item("Troféus", 13, trophies, "", "wins")}
-        ${item("Clubes", 9, () => directory(), "", "allclubs")}${item("Notícias", 12, news, sm(esc(S.news[0] || "") || "A diretoria espera uma boa estreia."), "alerts")}
-        </section></div>${row(
+        <div id="careerHub">
+          <nav class="hubNav" aria-label="Seções da carreira">
+            ${arrow(-1)}
+            <strong id="hubTitle" aria-live="polite" aria-atomic="true"></strong>
+            ${arrow(1)}
+          </nav>
+          <section id="hubStage" aria-labelledby="hubTitle"></section>
+        </div>
+        ${row(
           btn("Início", home),
           btn("Configurações", () => settings(hub)),
           btn("Salvar", () => {
@@ -7256,27 +7359,48 @@ Istambul|Canários do Bósforo|CAN|ave|1yny|83c|A25ENMaso Verde`
           }),
         )}`;
       document.querySelector(".backhome").setAttribute("aria-label", "Início");
-      const rail=document.querySelector(".panelGrid"), nav=document.querySelector(".hubNav"),
-        groups=[...rail.children], labels=["Partida e elenco","Gestão do clube","Competições e notícias"];
-      function showSection(i){
-        const group=groups[(i+groups.length)%groups.length];
-        rail.scrollTo({left:group.offsetLeft-groups[0].offsetLeft,behavior:opt.reduce?"instant":"smooth"});
-      }
-      const currentSection=()=>Math.round(rail.scrollLeft/(groups[1].offsetLeft-groups[0].offsetLeft||1));
-      nav.firstElementChild.onclick=()=>showSection(currentSection()-1);
-      nav.lastElementChild.onclick=()=>showSection(currentSection()+1);
-      const career=S;
-      rail.onscroll=()=>{
-        if(!nav.offsetWidth)return;
-        const i=clamp(currentSection(),0,2);
-        nav.querySelector("strong").textContent=labels[i];
-        dashboardSection.set(career,i);
-      };
-      if(nav.offsetWidth){
-        rail.scrollLeft=groups[dashboardSection.get(career)||0].offsetLeft-groups[0].offsetLeft;
-        rail.onscroll();
-      }
       document.querySelector(".gear").setAttribute("aria-label", "Configurações");
+      const root=$("careerHub"), stage=$("hubStage"), arrows=root.querySelectorAll(".hubArrow"),
+        count=sections.length;
+      let index=dashboardSection.get(S) || 0;
+      const wrap=n=>(n+count)%count;
+      function showSection(delta=0, focusCard=false) {
+        index=wrap(index+delta);
+        dashboardSection.set(S,index);
+        const [title,html]=sections[index];
+        $("hubTitle").textContent=title;
+        for(const arrow of arrows){
+          const step=Number(arrow.dataset.step);
+          const label=(step<0?"Anterior · ":"Próxima · ")+sections[wrap(index+step)][0];
+          arrow.setAttribute("aria-label",label);
+          arrow.title=label;
+        }
+        stage.innerHTML=html;
+        stage.dataset.page=String(index+1);
+        stage.querySelectorAll(".duel select").forEach((el,i)=>{
+          el.setAttribute("aria-label",i?"Postura":"Formação");
+          el.selectedIndex=i?S.mind:S.formation;
+        });
+        if (focusCard) stage.querySelector(".gold, .tile")?.focus({preventScroll:true});
+        if (delta && scrollY>0) scrollTo(0,0);
+      }
+      for(const arrow of arrows) arrow.onclick=()=>showSection(Number(arrow.dataset.step));
+      // O próprio hub é removido ao abrir qualquer seção ou partida.
+      root.navigate=step=>showSection(step,true);
+      let swipe;
+      root.addEventListener("touchstart",e=>{
+        swipe=e.touches.length===1 && !e.target.closest("select, input, .hubArrow") ? e.touches[0] : null;
+      },{passive:true});
+      root.addEventListener("touchend",e=>{
+        if(!swipe)return;
+        const dx=e.changedTouches[0].clientX-swipe.clientX,dy=e.changedTouches[0].clientY-swipe.clientY;
+        swipe=null;
+        if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.6){
+          if(e.cancelable)e.preventDefault();
+          showSection(dx<0?1:-1);
+        }
+      },{passive:false});
+      showSection();
       scrollTo(0, 0);
     }
 
